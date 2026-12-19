@@ -1073,14 +1073,7 @@ summary::-webkit-details-marker { display: none; }
   max-width: 32ch;
 }
 
-:root[data-focus="true"] .shell { grid-template-columns: minmax(0, 1fr); }
-:root[data-focus="true"] .side { display: none; }
-:root[data-focus="true"] #view {
-  width: min(100%, 820px);
-  padding-top: clamp(28px, 4vw, 52px);
-}
-:root[data-focus="true"] #ambient-bg .ambient-grid,
-:root[data-focus="true"] #ambient-bg #pcb-canvas { opacity: 0.22; }
+
 
 /* Unified Metric Ruler & Progress Ring */
 .metric-ruler {
@@ -2951,7 +2944,210 @@ dialog[open]::backdrop { opacity: 1; transition-duration: 0.22s; }
 .resume-drop p { font-size: 13.5px; color: var(--secondary); max-width: 52ch; margin: 0 auto; line-height: 1.65; }
 
 </style>
-</head>
+<style>
+:root[data-look="gpt"]{
+ --bg:#fcfcfc;--surface:#fff;--rail:#f6f6f7;--soft:#efeff1;--wash:#f2f6ff;--cover:#edf1f8;
+ --ink:#0d0d0d;--secondary:#47484b;--dim:#66696f;--border:#e6e7e9;--border-strong:#d5d7dc;
+ --gpt-blue:#3a83f7;--accent:#215fc6;--accent-text:#fff;--accent-hover:#154ca7;--accent-soft:#e7effe;--accent-border:#c5d9fa;
+ --gpt-added:#00a56e;--gpt-removed:#e9002e;--gpt-skill:#924ff7;
+ --danger:#bd1132;--danger-soft:#fff0f2;--surface-card:var(--surface);--glass:var(--bg);--rail-glass:var(--rail);
+ --font-sans:ui-sans-serif,system-ui,-apple-system,"PingFang SC","Segoe UI",sans-serif;
+ --font-serif:var(--font-sans);--font-mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+ --shadow-sm:none;--shadow-md:0 2px 8px #00000006;--spotlight:transparent;--card-highlight:none;
+}
+:root[data-look="gpt"][data-tone="dark"]{
+ --bg:#212121;--surface:#272727;--rail:#181818;--soft:#303030;--wash:#252f40;--cover:#272c35;
+ --ink:#f3f3f3;--secondary:#d1d1d1;--dim:#acacac;--border:#3a3a3a;--border-strong:#4a4a4a;
+ --accent:#91bdff;--accent-text:#101a2c;--accent-hover:#accdff;--accent-soft:#273852;--accent-border:#355482;
+ --danger:#ff94a5;--danger-soft:#41272d;--amber:#ffd098;--amber-soft:#382f26;--amber-border:#67523c;
+}
+[data-look=gpt] #ambient-bg,[data-look=gpt] .hero-traces,[data-look=gpt] .cover-lines{display:none}
+[data-look=gpt] .monogram{background:var(--ink);color:var(--bg);font:650 15px var(--font-sans);border-radius:50%}
+[data-look=gpt] .initial{background:var(--accent-soft);color:var(--accent);border-color:var(--accent-border)}
+[data-look=gpt] .icon-btn,[data-look=gpt] .bank-actions .tool{background:transparent;border-color:transparent;color:var(--ink);border-radius:10px}
+[data-look=gpt] .icon-btn:hover,[data-look=gpt] .bank-actions .tool:hover,[data-look=gpt] .tree-file[aria-current],[data-look=gpt] .nav-item[aria-current]{background:color-mix(in srgb,var(--ink) 7%,transparent);color:var(--ink)}
+[data-look=gpt] .nav-item[aria-current]:before{display:none}
+[data-look=gpt] .nav-item,[data-look=gpt] .tree-folder>summary,[data-look=gpt] .tree-file{border-radius:10px;min-height:36px}
+[data-look=gpt] .tree-folder>summary{font-size:14px;font-weight:500}
+[data-look=gpt] .tree-file{font-size:13.5px}
+[data-look=gpt] .tree-icon-folder,[data-look=gpt] .tree-folder.is-sub[open]>summary .tree-icon-folder{color:var(--ink)}
+[data-look=gpt] .tree-file[aria-current] svg,[data-look=gpt] .nav-item[aria-current] svg{color:var(--gpt-blue)}
+[data-look=gpt] .search-trigger{border-radius:24px;background:var(--soft);border-color:transparent}
+[data-look=gpt] .search-trigger:hover{border-color:var(--border-strong)}
+[data-look=gpt] .page-head h1{font-size:clamp(24px,2.15vw,32px);line-height:1.4}
+[data-look=gpt] .prose h2{font-size:21px}
+[data-look=gpt] .prose.ax,[data-look=gpt] .thread.prose{max-width:768px}
+[data-look=gpt] .ax .ax-good{background:color-mix(in srgb,var(--gpt-added) 11%,var(--surface));color:color-mix(in srgb,var(--gpt-added) 61%,var(--ink))}
+[data-look=gpt] .ax .ax-bad{background:color-mix(in srgb,var(--gpt-removed) 8%,var(--surface))}
+[data-look=gpt] .ax figure{--ax-a:var(--gpt-blue);--ax-b:var(--gpt-skill);--ax-c:var(--gpt-added)}
+[data-look=gpt] .ax-pick button[aria-pressed=true]{box-shadow:0 1px 4px #0001}
+[data-look=gpt] .rail-symbol{height:17px}
+[data-look=gpt] #read-progress>div{background:var(--gpt-blue)}
+[data-look=gpt] .btn-primary,[data-look=gpt] .ax figure .ax-next{background:var(--ink);color:var(--bg);border-radius:24px}
+[data-look=gpt] .btn-secondary{border-radius:24px}
+[data-look=gpt] .author-card{background:var(--rail);box-shadow:none}
+[data-look=gpt] .folio-hero{background:var(--cover)}
+[data-look=gpt] .folio-hero-img{filter:grayscale(.65)}
+[data-look=gpt] .folio-hero h1{font-size:clamp(26px,3vw,40px)}
+[data-look=gpt][data-tone=dark] .folio-hero-img{mix-blend-mode:normal;opacity:.4}
+[data-look=gpt] .typo-chip.is-active{background:var(--accent-soft);color:var(--accent);border-color:var(--accent-border)}
+.look-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.look-grid button{padding:10px;text-align:left;font-size:14px;border:1px solid var(--border-strong);border-radius:14px;color:var(--ink)}
+.look-grid button[aria-pressed=true]{border-color:#3a83f7;box-shadow:0 0 0 1px #3a83f7}
+.look-grid button[aria-pressed=true]:after{content:'✓';float:right;color:var(--accent)}
+.look-grid i{display:block;height:65px;background:linear-gradient(90deg,#e5e8e4 26%,#fcfbf8 26%);border:1px solid #0001;border-radius:7px;margin-bottom:7px;position:relative;color:#406a53}
+.look-grid i:before,.look-grid i:after{content:'';position:absolute;height:6px;border-radius:5px;left:34%;top:14px;width:40%;background:currentColor}
+.look-grid i:after{top:30px;width:55%;opacity:.28;box-shadow:0 12px currentColor}
+.look-grid button:first-child i{background:linear-gradient(90deg,#eee 26%,#fcfcfc 26%);color:#3a83f7}
+[data-tone=dark] .look-grid button:first-child i{background:linear-gradient(90deg,#181818 26%,#282828 26%)}
+[data-tone=dark] .look-grid button:last-child i{background:linear-gradient(90deg,#141815 26%,#242e26 26%);color:#8ac2a0}
+#directory-trigger{display:flex}
+@media(min-width:801px){html[data-folded=true] .shell{grid-template-columns:minmax(0,1fr)}html[data-folded=true] .side{display:none}}
+@media(max-width:1080px){.identity-section,.identity-divider{display:none}.topbar-actions{gap:4px}}
+@media(max-width:935px){.topbar .btn-text,.search-trigger kbd{display:none}}
+@media(max-width:520px){.identity b{display:none}.topbar-inner{padding:0 8px}.topbar-actions{gap:2px}.topbar .icon-btn{padding:0 6px}.bank-actions{gap:4px}.bank-actions .tool{padding-inline:7px}.ax-bus{font-size:12px}}
+@media(max-width:350px){.topbar .identity{display:none}}
+.pair{display:flex;border-radius:24px;background:var(--soft);padding:4px;width:max-content;gap:2px;margin:0 auto 28px}
+.pair a{padding:7px 19px;font-size:14px;color:var(--secondary);border-radius:20px}
+.pair a[aria-current]{color:var(--ink);background:var(--bg);box-shadow:0 1px 4px #0001;font-weight:550}
+.bank-actions button.tool:hover{background:var(--soft)}
+.ax>h2,.thread h2{font-size:21px}.thread h1{font-size:24px;margin:20px 0}
+.thread aside{white-space:pre-wrap;background:var(--soft);max-width:80%;width:fit-content;margin:30px 0 0 auto;padding:12px 19px;border-radius:22px;line-height:1.6}
+.thread .actions{display:flex;gap:12px;font-size:13px;color:var(--dim);margin:6px 0 20px}
+.thread .actions.mine{justify-content:flex-end}.thread button:hover{text-decoration:underline}
+.thread .raw pre{max-height:55vh;white-space:pre-wrap;overflow:auto}
+.thread .diagram,.thread .formula{overflow:auto}.thread .diagram:not(:empty){background:white;color:#171717;border-radius:14px;padding:12px;margin-top:16px}
+.thread svg{display:block;margin:auto}.thread figure{margin:16px 0}.thread .diagram svg{max-width:none}
+
+.pair{margin:0 0 20px;border:1px solid var(--border);background:var(--soft)}.pair a:hover{color:var(--ink)}
+.thread.prose{max-width:768px;overflow-wrap:anywhere}.thread [hidden]{display:none}
+.thread .formula{text-align:center;font-family:var(--font-mono);padding:12px;background:var(--soft);border-radius:10px}
+.thread .diagram{overflow:auto}.thread .diagram svg{min-width:max-content}
+.sample-entry{display:flex;align-items:center;gap:10px;font-size:14px;padding:12px 15px;border-radius:12px;border:1px solid var(--border);background:var(--surface);color:var(--ink)}
+.sample-entry:hover{border-color:var(--accent)}.sample-entry svg{width:18px;height:18px;flex:none;color:var(--accent)}.sample-entry svg:last-child{margin-left:auto}.sample-entry small{color:var(--dim);white-space:nowrap}
+
+#modal:has(#typo-modal-body) .sheet-top{position:sticky;top:0;background:var(--surface);z-index:2;padding:6px 0}
+#typo-modal-body .typo-group{margin:11px 0}
+#typo-modal-body .typo-preview{padding:12px}
+#typo-modal-body .typo-chip{padding:6px 12px}
+[data-look=gpt] .thread button{color:var(--dim)}
+[data-look=gpt] .typo-preview strong{color:var(--ink)}
+@media(max-width:620px){.sample-entry{gap:7px;padding:12px}.sample-entry b{font-size:13px}.look-grid i{height:48px}}
+
+</style><style>
+
+
+/* Interface palettes */
+:root.simple-ui{--rail-width:268px;--surface-card:var(--surface);--rail-glass:var(--rail);--glass:var(--bg);--shadow-sm:none;--shadow-md:none;--card-highlight:none;--spotlight:transparent;--side-round:10px;--cover:var(--soft)}
+:root.simple-ui[data-look=gpt]{--rail:#f9f9f9;--bg:#fcfcfc;--soft:#f0f0f0;--surface:#fff;--border:#e9e9e9;--ink:#0d0d0d;--accent:#195fc6;--accent-soft:#e9f1ff;--accent-border:#d7e5fa;--cover:#edf1f8}
+:root.simple-ui[data-look=gpt][data-tone=dark]{--rail:#181818;--bg:#212121;--surface:#262626;--soft:#303030;--border:#383838;--ink:#f3f3f3;--accent:#91bdff;--accent-soft:#283851;--accent-border:#394967;--cover:#272c35}
+:root.simple-ui[data-look=claude]{--bg:#faf9f5;--surface:#fffefa;--rail:#f1f0e9;--soft:#edece4;--border:#e5e3da;--border-strong:#d3d0c7;--ink:#262520;--secondary:#53524a;--dim:#706f65;--accent:#a44828;--accent-soft:#f6e6dc;--accent-border:#e5c2ad;--accent-text:white;--accent-hover:#89371f;--wash:#f6efe6;--rail-width:276px;--side-round:8px}
+:root.simple-ui[data-look=claude][data-tone=dark]{--bg:#262624;--surface:#30302e;--rail:#1f1f1e;--soft:#363633;--border:#3e3d39;--border-strong:#55544e;--ink:#f2f0e7;--secondary:#d3d0c6;--dim:#afada5;--accent:#efa07e;--accent-soft:#49362d;--accent-border:#6c4739;--accent-text:#231911;--accent-hover:#ffc6a9;--wash:#352f2a}
+:root.simple-ui[data-look=anti]{--bg:#fff;--surface:#fff;--rail:#f2f5fa;--soft:#ebeff6;--border:#e0e5ed;--border-strong:#c7d1df;--ink:#1b1b1f;--secondary:#414755;--dim:#606775;--accent:#1258bd;--accent-soft:#dbe9ff;--accent-border:#bdd6fc;--accent-text:#fff;--accent-hover:#004493;--wash:#eef4ff;--side-round:24px;--rail-width:254px}
+:root.simple-ui[data-look=anti][data-tone=dark]{--bg:#131416;--surface:#1b1d21;--rail:#1e2024;--soft:#292c31;--border:#30343a;--border-strong:#434955;--ink:#e8ebf2;--secondary:#c7cbd3;--dim:#a6abb6;--accent:#a6c8ff;--accent-soft:#173b6c;--accent-border:#33537f;--accent-text:#0d203a;--accent-hover:#c7e0ff;--wash:#182a40}
+:root[data-typeface=gpt]{--font-sans:"OpenAI Sans",-apple-system,"PingFang SC",system-ui,sans-serif;--font-serif:var(--font-sans);--font-mono:ui-monospace,"SFMono-Regular",Menlo,monospace;--side-size:14.5px;--side-weight:400;--tracking:0}
+:root[data-typeface=claude]{--font-sans:"Anthropic Sans","PingFang SC",system-ui,sans-serif;--font-serif:"Anthropic Serif","Songti SC","STSong",serif;--font-mono:"Anthropic Mono",monospace;--side-size:15px;--side-weight:470;--tracking:.01em}
+:root[data-typeface=anti]{--font-sans:"Google Sans Flex","Study SC","PingFang SC",sans-serif;--font-serif:var(--font-sans);--font-mono:"Google Sans Code",monospace;--side-size:14px;--side-weight:500;--tracking:.005em}
+:root[data-typeface=classic]{--font-sans:"Noto Sans SC","PingFang SC",sans-serif;--font-serif:"Noto Serif SC","Songti SC",serif;--font-mono:"JetBrains Mono",monospace}
+:root .side,:root #catalog{font-family:var(--font-sans);letter-spacing:var(--tracking,normal)}
+[data-typeface=claude] .clean-nav .tree-folder>summary,[data-typeface=claude] .clean-nav .tree-file{font-family:var(--font-serif);font-size:15.5px}
+[data-typeface=anti] .clean-nav{font-variation-settings:"ROND" 75}
+.simple-ui :is(#ambient-bg,.hero-traces,.cover-lines,.crumbs,.identity-divider,.identity-section,.monogram,.topbar .search-trigger,.nav-badge,.tree-count,.tree-file-meta,.author-meter){display:none!important}
+.simple-ui .topbar{background:var(--bg);border:0;backdrop-filter:none}
+.simple-ui :is(.topbar-inner,.shell){max-width:none;gap:0}
+.simple-ui .topbar-inner{padding:0 14px 0 8px}
+.simple-ui .topbar-actions{gap:4px}
+.simple-ui .topbar .icon-btn{background:transparent;border:0;border-radius:20px;box-shadow:none;min-width:38px;height:38px;color:var(--ink)}
+.simple-ui .topbar .icon-btn:hover,.simple-ui #directory-trigger:hover{background:var(--soft)}
+.simple-ui .topbar .icon-btn svg{width:18px;height:18px}
+.simple-ui :is(#theme-btn,#backup-btn) .btn-text{display:none}
+.simple-ui :is(#theme-btn,#backup-btn){padding:0}
+.simple-ui .identity{padding:0 10px;color:var(--ink)}
+.simple-ui .identity b{font-size:18px;font-weight:600;letter-spacing:-.03em}
+.simple-ui[data-look=claude] .identity b{font-size:23px;font-family:var(--font-serif);font-weight:520}
+#work-title{display:none}.simple-ui #work-title{display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;color:var(--secondary);font-size:15px;padding:0 16px}
+.simple-ui .side{background:var(--rail);border:0;backdrop-filter:none}
+.simple-ui .side-scroll{padding:2px 10px 18px}
+.simple-ui .author-card{margin:0;padding:10px 15px;border:0;border-top:1px solid var(--border);border-radius:0;background:var(--rail);box-shadow:none}
+.simple-ui .author-top{margin:0}.simple-ui .initial{border-radius:50%;background:var(--accent-soft);color:var(--accent);border:0}
+.study-toggle{display:flex;width:100%;align-items:center;justify-content:space-between;text-align:left}
+.study-toggle>svg{width:17px;height:17px;color:var(--dim)}
+.study-toggle[aria-expanded=false]~.pomo-widget,.study-toggle[aria-expanded=false]~.ambience-row{display:none}
+.clean-nav :is(.nav-item,.tree-folder>summary,.tree-file,.mini-folders>summary){display:flex;align-items:center;gap:11px;min-height:39px;line-height:1.45;font:var(--side-weight,400) var(--side-size,14px)/1.45 var(--font-sans);color:var(--ink);padding:7px 10px;border-radius:var(--side-round);cursor:pointer;width:100%;text-align:left}
+.clean-nav :is(.nav-item,.tree-folder>summary,.tree-file,.mini-folders>summary):hover,.clean-nav :is(.tree-file,.nav-item)[aria-current]{color:var(--ink);background:color-mix(in srgb,var(--ink) 7%,transparent)}
+.clean-nav .nav-item[aria-current]:before{display:none}
+.clean-nav :is(.nav-item svg,.tree-folder .tree-icon-folder){width:18px;height:18px;flex:none;color:var(--ink);opacity:1}
+.clean-nav .tree-folder .tree-chevron{width:14px;height:14px;color:var(--dim)}
+.clean-nav .tree-children{border:0;margin:0 0 4px 19px;padding:0;gap:0}
+.clean-nav .tree-file svg{display:none}
+.clean-nav .tree-file{min-height:36px}
+.clean-nav .project-all,.clean-nav .mini-folders>summary{color:var(--dim);font-size:13px}
+.clean-nav .side-group-label{padding:18px 10px 5px;letter-spacing:0;text-transform:none;font-size:13px;font-weight:500}
+[data-look=anti] .clean-nav :is(.tree-file,.nav-item)[aria-current]{background:var(--accent-soft);color:var(--accent)}
+[data-look=anti] .clean-nav .tree-folder[open]>summary .tree-icon-folder{color:var(--accent)}
+[data-look=claude] .clean-nav .tree-folder[open]>summary .tree-icon-folder{color:var(--accent)}
+[data-look=claude] .page-head h1{font-weight:550;font-size:clamp(26px,2.6vw,36px)}
+.simple-ui .bank-actions{gap:2px;padding-bottom:10px;margin-bottom:18px;border:0}
+.simple-ui .bank-actions .tool{box-shadow:none;border:none;background:transparent;color:var(--secondary);padding:6px 10px}
+.simple-ui .bank-actions .tool:hover{background:var(--soft)}
+.simple-ui .pair{border:0;width:max-content;margin:0 auto 26px;background:var(--soft)}
+.simple-ui .pair a{padding:6px 17px}
+.simple-ui .pair a[aria-current]{background:var(--surface)}
+.simple-ui[data-look=anti] .pair a[aria-current]{background:var(--accent-soft);box-shadow:none;color:var(--accent)}
+.simple-ui .ax figure{background:var(--surface);box-shadow:none}
+.simple-ui .ax>h2{font-size:21px}
+.simple-ui[data-look=claude] .ax>h2{font-size:23px;font-weight:560}
+.simple-ui[data-look=anti] .ax figure{border-radius:22px}
+.simple-ui #view[data-area=note]:not(:has(.article-layout,.bank-controls)),.simple-ui #view[data-area=chat]{max-width:824px;padding:26px 24px 90px}
+.simple-ui #view .prose{max-width:100%}
+.simple-ui .page-head h1{line-height:1.38}
+.simple-ui .folio-hero-img{filter:grayscale(.45)}
+.simple-ui .folio-hero{box-shadow:none}
+.simple-ui[data-tone=dark] .folio-hero-img{opacity:.38;mix-blend-mode:normal}
+.simple-ui .folio-hero h1{font-size:clamp(26px,3vw,39px)}
+.simple-ui .btn-primary,.simple-ui .btn-secondary,.simple-ui .ax-next{border-radius:var(--side-round)}
+.simple-ui[data-look=gpt] .btn-primary,.simple-ui[data-look=gpt] .btn-secondary{border-radius:24px}
+@media(min-width:801px){.simple-ui:not([data-folded=true]) .topbar-inner{background:linear-gradient(to right,var(--rail) var(--rail-width),var(--bg) var(--rail-width))}
+.simple-ui:not([data-folded=true]) .identity{width:calc(var(--rail-width) - 48px)}
+.simple-ui[data-folded=true] #work-title{border-left:1px solid var(--border)}
+}
+@media(max-width:800px){.simple-ui .identity{display:none}.simple-ui #work-title{padding:0 6px;color:var(--ink)}.simple-ui .topbar-inner{padding-inline:6px}.simple-ui #view[data-area=note]:not(:has(.article-layout,.bank-controls)),.simple-ui #view[data-area=chat]{padding:15px 16px 80px}.simple-ui .topbar-actions{gap:0}.simple-ui .topbar #typo-btn{padding:0 6px}.simple-ui .pair{margin-bottom:18px}.simple-ui .page-head h1{font-size:23px}.simple-ui .ax>h2{font-size:19px}.simple-ui .ax-bus{font-size:12px}}
+
+#typo-modal-body .look-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+#typo-modal-body .look-choice{font-size:13px;text-align:center;padding:6px;line-height:1.6}
+#typo-modal-body .look-choice:after{display:none}
+#typo-modal-body .look-choice[aria-pressed=true]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+#typo-modal-body .look-choice i{display:flex;align-items:center;justify-content:center;height:57px;background:linear-gradient(to right,var(--tile-left) 25%,var(--tile-bg) 25%);color:var(--tile-text);font:500 25px/1 var(--tile-font);padding-left:20%}
+#typo-modal-body .look-choice i:before,#typo-modal-body .look-choice i:after{display:none}
+.look-choice[data-value=gpt]{--tile-left:#eee;--tile-bg:#fcfcfc;--tile-text:#111;--tile-font:"OpenAI Sans"}
+.look-choice[data-value=claude]{--tile-left:#eae6dc;--tile-bg:#faf8f2;--tile-text:#b45230;--tile-font:"Anthropic Serif"}
+.look-choice[data-value=anti]{--tile-left:#dee9fc;--tile-bg:#f4f8ff;--tile-text:#155bc2;--tile-font:"Google Sans Flex"}
+.look-choice[data-value=classic]{--tile-left:#e3e9e0;--tile-bg:#fcfbf8;--tile-text:#265538;--tile-font:Georgia}
+[data-tone=dark] .look-choice[data-value=gpt]{--tile-left:#181818;--tile-bg:#303030;--tile-text:white}
+[data-tone=dark] .look-choice[data-value=claude]{--tile-left:#1d1c1a;--tile-bg:#363431;--tile-text:#f19c73}
+[data-tone=dark] .look-choice[data-value=anti]{--tile-left:#171a20;--tile-bg:#273144;--tile-text:#a5c7ff}
+[data-tone=dark] .look-choice[data-value=classic]{--tile-left:#101917;--tile-bg:#24312b;--tile-text:#91ccb0}
+.type-choice{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:6px;font-size:13px}
+.type-choice select{background:var(--surface);border:1px solid var(--border-strong);border-radius:9px;padding:8px;max-width:100%;color:var(--ink)}
+#modal:has(#typo-modal-body){scrollbar-width:thin}
+@media(max-width:535px){#typo-modal-body .look-grid{grid-template-columns:repeat(2,1fr)}#typo-modal-body .look-choice i{height:38px;font-size:21px}.type-choice select{width:100%}}
+
+.clean-nav .tree-children{grid-template-columns:minmax(0,1fr);width:auto}
+.clean-nav .tree-file,.clean-nav details,.clean-nav .tree-label{min-width:0;max-width:100%}
+.clean-nav .tree-file .tree-label{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.clean-nav .tree-folder.is-sub>summary .tree-icon-folder{width:18px;height:18px}
+.clean-nav .tree-folder.is-sub>summary{padding-inline:10px;font-size:var(--side-size,14px)}
+[data-typeface=claude] .clean-nav .tree-folder.is-sub>summary{font-size:16px}
+.simple-ui[data-look=anti] .page-head h1{font-size:clamp(25px,2.35vw,32px);font-weight:580}
+.simple-ui .clean-nav .project-all{font-size:13px;color:var(--dim)}
+.simple-ui .clean-nav .tree-file[aria-current]{font-weight:500}
+.simple-ui .topbar .icon-btn[aria-label]{color:var(--ink)}
+.simple-ui .topbar #typo-btn{display:flex;gap:7px}
+.simple-ui .topbar #typo-btn span:first-child{font-family:var(--font-sans)!important}
+.simple-ui .topbar #typo-btn .btn-text{font-size:14px}
+@media(max-width:940px){:root:not(.simple-ui) .identity-section,:root:not(.simple-ui) .identity-divider{display:none}}
+
+</style><style>.clean-nav .tree-file .tree-label{white-space:normal;overflow-wrap:anywhere;line-height:1.55}</style></head>
 <body>
 <div id="ambient-bg" aria-hidden="true">
   <div class="ambient-orb orb-a"></div>
@@ -2963,11 +3159,10 @@ dialog[open]::backdrop { opacity: 1; transition-duration: 0.22s; }
 <a class="skip-link" href="#doc-main" onclick="event.preventDefault(); document.getElementById('doc-main').focus()">跳到正文</a>
 <header class="topbar">
   <div class="topbar-inner">
-    <button class="directory-trigger" id="directory-trigger" type="button" onclick="openDirectory()" aria-label="打开目录与导航" aria-haspopup="dialog"><span class="rail-symbol" aria-hidden="true"></span></button>
+    <button class="directory-trigger" id="directory-trigger" type="button" onclick="toggleRail()" aria-label="打开目录与导航" aria-haspopup="dialog"><span class="rail-symbol" aria-hidden="true"></span></button>
     <a class="identity" href="#home" aria-label="EmbedHub 文档首页"><span class="monogram" aria-hidden="true">E</span><b translate="no">EmbedHub</b><span class="identity-divider" aria-hidden="true"></span><span class="identity-section">嵌入式学习手册</span></a>
-    <div class="topbar-actions">
+    <span id="work-title"></span><div class="topbar-actions">
       <button class="search-trigger" aria-haspopup="dialog" type="button" onclick="searchNotes()" aria-label="搜索全部资料与题目"><span class="search-symbol" aria-hidden="true"></span><span>搜索题目、笔记、闪卡…</span><kbd>⌘ K</kbd></button>
-      <button class="icon-btn" id="focus-btn" type="button" onclick="toggleFocusMode()" aria-pressed="false" aria-label="切换专注沉浸模式（快捷键 F）" title="专注模式 (F)"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg><span class="btn-text">专注</span></button>
       <button class="icon-btn" id="typo-btn" type="button" onclick="openTypoModal()" aria-label="阅读排版与动效外观设置"><span style="font-family:var(--font-serif);font-weight:700;font-size:14px">Aa</span><span class="btn-text">外观</span></button>
       <button class="icon-btn" id="backup-btn" type="button" onclick="openBackupModal()" aria-label="学习数据备份与恢复"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3V14M8 10L12 14L16 10M4 17V19A2 2 0 0 0 6 21H18A2 2 0 0 0 20 19V17"/></svg><span class="btn-text">备份</span></button>
       <button class="icon-btn" id="theme-btn" type="button" onclick="toggleTheme()" aria-label="切换浅色或深色主题"></button>
@@ -3076,7 +3271,7 @@ const NS = 'embedHub_';
 const TYPO_KEY = NS + 'typo';
 const THEME_KEY = NS + 'theme';
 const DAILY_KEY = NS + 'daily';
-const FOCUS_KEY = NS + 'focus';
+
 const SRS_KEY = NS + 'srs';
 const FLASH_KEY = NS + 'flashcard';
 const RATING_KEY = NS + 'ratings';
@@ -3092,7 +3287,7 @@ const FOLDERS_KEY = NS + 'folders';
 const BANK_KEY = NS + 'bank_md';
 
 let pcbEngine = null;
-let typo = { font: 'sans', size: 16.5, lh: 1.88, ambient: 'pcb', paper: 'cream', darkSkin: 'forest' };
+let typo = { font: 'auto', size: 16.5, lh: 1.88, ambient: 'pcb', paper: 'cream', darkSkin: 'forest' };
 try {
   const savedTypo = JSON.parse(localStorage.getItem(TYPO_KEY) || 'null');
   if (savedTypo && typeof savedTypo === 'object') {
@@ -3130,8 +3325,9 @@ const defaultProjects = [
     stack: 'Linux Driver / I2C / SPI',
     speech: '在这个外设驱动项目里，我负责传感器驱动适配与链路稳定性优化。面对高速采集场景下偶发的数据异常，我从时序配置、DMA 缓冲流转到中断处理流程逐层排查，最终定位并消除了竞争条件，使驱动在长时间压测下保持稳定。',
     notes: [
-      ['项目介绍与口述', '在这里记录你的项目背景、硬件平台、个人职责与关键量化成果。\n\n- **核心架构**：外设接口 → 内核驱动 → 缓冲队列 → 应用层消费\n- **代表问题**：说明你如何通过逻辑分析仪、示波器或 `dmesg` 日志定位底层时序/竞争 Bug。', 'overview'],
-      ['常用调试命令笔记', '记录本项目中高频使用的 `ftrace`、`i2c-tools`、`devmem` 等排查指令，点击右上角「编辑」可随时补充。\n\n```bash\ni2cdetect -y 1\ndmesg -wH | grep -i error\n```', 'notes']
+      ['第一课 · 从传感器到应用层', '在这里记录你的项目背景、硬件平台、个人职责与关键量化成果。\n\n- **核心架构**：外设接口 → 内核驱动 → 缓冲队列 → 应用层消费\n- **代表问题**：说明你如何通过逻辑分析仪、示波器或 `dmesg` 日志定位底层时序/竞争 Bug。', 'overview'],
+      ['第二课 · I²C 总线与驱动调试', '记录本项目中高频使用的 `ftrace`、`i2c-tools`、`devmem` 等排查指令，点击右上角「编辑」可随时补充。\n\n```bash\ni2cdetect -y 1\ndmesg -wH | grep -i error\n```', 'notes'],
+      ['第三课 · 用日志追踪采集异常', '先记下异常发生的时间，再对齐驱动日志和应用日志。\n\n- **没有中断**：先检查设备状态和中断计数。\n- **收到中断却没有帧**：沿缓冲队列检查入队、出队和归还。\n\n**自测**：应用没有读到数据，为什么不能直接断定传感器故障？', 'notes']
     ]
   },
   {
@@ -3140,7 +3336,7 @@ const defaultProjects = [
     stack: 'IPC / DMA / 中断管理',
     speech: '在系统通信模块中，我主要解决跨节点数据同步与异常恢复问题。通过合理划分中断上下半部并引入轻量心跳与状态机重同步机制，显著降低了高负载下的帧丢失率，保证了链路断连后的快速自愈。',
     notes: [
-      ['项目介绍与口述', '点击右上角「编辑」填写你的系统通信或实时控制类项目经历，并关联到 90 秒口述演练。', 'overview']
+      ['第一课 · 系统通信与口述演练', '点击右上角「编辑」填写你的系统通信或实时控制类项目经历，并关联到 90 秒口述演练。', 'overview']
     ]
   },
   {
@@ -3149,7 +3345,7 @@ const defaultProjects = [
     stack: 'eBPF / perf / 锁分析',
     speech: '在系统性能诊断工作里，我针对高负载下偶发的响应长尾停顿进行了全链路分析。借助内核 tracepoint 与采样工具量化锁竞争与内存回收耗时，并针对关键路径实施无锁化改造与缓存对齐，显著降低了 P99 延迟。',
     notes: [
-      ['项目介绍与口述', '点击右上角「编辑」填写你在内存、启动速度或锁优化方面的排查案例。', 'overview']
+      ['第一课 · 性能排查与口述演练', '点击右上角「编辑」填写你在内存、启动速度或锁优化方面的排查案例。', 'overview']
     ]
   }
 ];
@@ -3490,8 +3686,6 @@ function setAmbienceVol(val) {
   ambienceAudio.apply(ambienceMode, ambienceVol);
 }
 
-let focusMode = false;
-try { focusMode = localStorage.getItem(FOCUS_KEY) === 'true'; } catch {}
 const POMO_MODES = ['25m', '45m', '15m', 'up'];
 const POMO_SECS = { '25m': 25 * 60, '45m': 45 * 60, '15m': 15 * 60, up: 0 };
 let pomoMode = '25m', pomoSec = POMO_SECS[pomoMode], pomoRunning = false, pomoTimer = null;
@@ -3503,20 +3697,6 @@ function formatPomo(sec) {
   return String(Math.floor(sec / 60)).padStart(2, '0') + ':' + String(sec % 60).padStart(2, '0');
 }
 function pomoModeLabel() { return pomoMode === 'up' ? '正计' : pomoMode; }
-function syncFocusBtn() {
-  document.documentElement.dataset.focus = focusMode ? 'true' : 'false';
-  const btn = document.getElementById('focus-btn');
-  if (!btn) return;
-  btn.setAttribute('aria-pressed', focusMode ? 'true' : 'false');
-  const span = btn.querySelector('.btn-text');
-  if (span) span.textContent = (focusMode && pomoRunning) ? '专注 · ' + formatPomo(pomoSec) : '专注';
-}
-function toggleFocusMode(forceState) {
-  focusMode = typeof forceState === 'boolean' ? forceState : !focusMode;
-  try { localStorage.setItem(FOCUS_KEY, focusMode ? 'true' : 'false'); } catch {}
-  syncFocusBtn();
-  showToast(focusMode ? '已进入专注沉浸模式（按 F 或 Esc 退出）' : '已退出专注模式，恢复侧边目录');
-}
 function updatePomoUI() {
   const clock = document.getElementById('pomo-clock'), status = document.getElementById('pomo-status'), btn = document.getElementById('pomo-toggle'), modeBtn = document.getElementById('pomo-mode');
   if (clock) clock.textContent = formatPomo(pomoSec);
@@ -3532,7 +3712,7 @@ function updatePomoUI() {
     const started = pomoMode === 'up' ? pomoSec > 0 : (pomoSec < POMO_SECS[pomoMode] && pomoSec > 0);
     btn.textContent = pomoRunning ? '暂停' : (started ? '继续' : '专注');
   }
-  syncFocusBtn();
+  syncRailButton();
 }
 function togglePomo() {
   if (pomoRunning) { clearInterval(pomoTimer); pomoTimer = null; pomoRunning = false; updatePomoUI(); return; }
@@ -3557,34 +3737,133 @@ function cyclePomoMode() {
   showToast(pomoMode === 'up' ? '已切换为正计时模式' : '番茄钟已切换为 ' + (POMO_SECS[pomoMode] / 60) + ' 分钟');
 }
 
+const prefSystem=matchMedia('(prefers-color-scheme: dark)');
+const smallRail=matchMedia('(max-width:800px)');
+let look='gpt', folded=false;
+try {
+ look=['gpt','anti','classic','claude'].includes(localStorage.embedHub_look)?localStorage.embedHub_look:'gpt';
+ folded=localStorage.embedHub_rail==='closed';
+} catch {}
+function syncRailButton(){
+ const b=document.getElementById('directory-trigger'), mobile=smallRail.matches;
+ document.documentElement.dataset.folded=String(folded);
+ const opened=mobile?document.getElementById('catalog').open:!folded;
+ b.setAttribute('aria-expanded',String(opened));
+ b.setAttribute('aria-controls',mobile?'catalog':'side');
+ b.title=opened?'收起侧边栏':'展开侧边栏'; b.setAttribute('aria-label',b.title);
+ if(mobile)b.setAttribute('aria-haspopup','dialog');else b.removeAttribute('aria-haspopup');
+}
+function toggleRail(){
+ if(smallRail.matches){openDirectory();syncRailButton();return}
+ folded=!folded;
+ try{localStorage.embedHub_rail=folded?'closed':'open'}catch{}
+ syncRailButton();
+}
+smallRail.addEventListener('change',()=>{if(!smallRail.matches&&catalog.open)catalog.close();syncRailButton()});
+document.getElementById('catalog').addEventListener('close',syncRailButton);
+function selectAppearance(key,v){
+ if(key==='look'){
+  look=v;
+  typeChoice='auto';typo.font='auto';
+  try{localStorage.embedHub_typeface='auto';localStorage.setItem(TYPO_KEY,JSON.stringify(typo))}catch{}
+  try{localStorage.embedHub_look=v}catch{}
+  applyTypo();renderNavigation();updateShellTitle();
+ }else{
+  try{localStorage.embedHub_theme=v}catch{}
+  applyTheme(v);
+  pcbEngine?.syncColors();
+ }
+ const panel=document.getElementById('typo-modal-body');
+ if(panel){
+  panel.innerHTML=typoModalBody();
+  panel.querySelector('[data-pref="'+key+'"][aria-pressed=true]')?.focus({preventScroll:true});
+ }
+}
+const looks={gpt:'GPT',claude:'Claude',anti:'Antigravity',classic:'经典纸张'};
+const typeNames={gpt:'OpenAI Sans（本机）',claude:'Anthropic Sans / Serif（本机）',anti:'Google Sans Flex（本机）',classic:'手册原字体'};
+let typeChoice='auto';
+try{const v=localStorage.embedHub_typeface;if(Object.hasOwn(looks,v))typeChoice=v}catch{}
+function applyType(){
+ const family=typeChoice==='auto'?look:typeChoice;
+ const root=document.documentElement;
+ root.dataset.typeface=family;
+ root.classList.toggle('simple-ui',look!=='classic');
+ root.style.setProperty('--read-font',typo.font==='serif'?'"Anthropic Serif","Songti SC",serif':typo.font==='sans'?'var(--font-sans)':family==='claude'?'var(--font-serif)':'var(--font-sans)');
+}
+function appearanceControls(){
+ const mode=document.documentElement.getAttribute('data-theme')||'';
+ const opt=(key,v,name,chosen)=>'<button type="button" data-pref="'+key+'" data-value="'+v+'" class="'+(key==='look'?'look-choice':'typo-chip'+(chosen?' is-active':''))+'" aria-pressed="'+chosen+'" onclick="selectAppearance(this.dataset.pref,this.dataset.value)">'+(key==='look'?'<i aria-hidden="true"><span>Aa</span></i>':'')+name+'</button>';
+ return '<div class="typo-group"><div class="typo-label">主题</div><div class="look-grid">'+Object.entries(looks).map(([v,label])=>opt('look',v,label,look===v)).join('')+'</div></div><div class="typo-group"><div class="typo-label">明暗</div><div class="typo-chips">'+opt('mode','light','浅色',mode==='light')+opt('mode','dark','深色',mode==='dark')+opt('mode','','跟随系统',!mode)+'</div></div><label class="type-choice">界面与侧栏字体<select onchange="setTypeface(this.value)">'+Object.entries({auto:'跟随主题 · '+typeNames[look],...typeNames}).map(([v,t])=>'<option value="'+v+'" '+(v===typeChoice?'selected':'')+'>'+t+'</option>').join('')+'</select></label>';
+}
+function setTypeface(v){
+ typeChoice=v;typo.font='auto';
+ try{localStorage.embedHub_typeface=v;localStorage.setItem(TYPO_KEY,JSON.stringify(typo))}catch{}
+ applyType();const panel=document.getElementById('typo-modal-body');if(panel){panel.innerHTML=typoModalBody();panel.querySelector('select')?.focus({preventScroll:true})}
+}
+function simplifyMenu(root){
+ if(look==='classic')return;
+ const tree=root.querySelector('[data-folder="root-notes"] > .tree-children');
+ if(!tree)return;
+ const nav=document.createElement('nav');nav.className='clean-nav';
+ const link=key=>root.querySelector('a.nav-item[href="#'+key+'"]');
+ const links=['home','fav','intros','notes','practice','reviews','resume'].map(link);
+ nav.innerHTML='<button type="button" class="nav-item quick-search" onclick="searchNotes()">'+ic('search')+'搜索笔记与题目</button>';
+ nav.append(...links.slice(0,2));
+ const label=document.createElement('div');label.className='side-group-label';label.textContent='项目';nav.append(label);
+ const folders=[...tree.querySelectorAll(':scope > details')];
+ for(const i of projects.keys()){
+   const folder=folders[i];if(!folder)continue;
+   const sum=folder.querySelector('summary');sum.querySelector('.tree-label').textContent=projects[i].title;sum.append(sum.querySelector('.tree-chevron'));
+   const inner=folder.querySelector('.tree-children');
+   const a=document.createElement('a');a.href='#group/'+i;a.className='tree-file project-all';a.textContent='全部笔记与新建';inner.append(a);
+   nav.append(folder);
+ }
+ const label2=label.cloneNode();label2.textContent='学习工具';nav.append(label2,...links.slice(2));
+ const extra=document.createElement('details');extra.className='mini-folders';extra.innerHTML='<summary>更多目录</summary>';
+ for(const k of ['intros','bank','reviews'])extra.append(root.querySelector('[data-folder="root-'+k+'"]'));
+ extra.append(root.querySelector('a[href="#cards/1"]'));
+ nav.append(extra);root.replaceChildren(nav);
+ const active=nav.querySelector('.tree-file[aria-current]');
+ if(active&&extra.contains(active))extra.open=true;
+}
+function updateShellTitle(){
+ const el=document.getElementById('work-title');
+ el.textContent=group>=0&&projects[group]&&['group','note'].includes(page)?projects[group].title:'学习工作台';
+ const theme=document.querySelector('#typo-btn .btn-text');if(theme)theme.textContent=look==='classic'?'外观':looks[look];
+}
+
+
 function syncThemeColor() {
   const cur = document.documentElement.getAttribute('data-theme');
   const isDark = cur === 'dark' || (!cur && window.matchMedia('(prefers-color-scheme: dark)').matches);
   let metaTheme = document.querySelector('meta[name="theme-color"]');
   if (!metaTheme) { metaTheme = document.createElement('meta'); metaTheme.name = 'theme-color'; document.head.appendChild(metaTheme); }
   const lightMap = { cream: '#fcfbf8', pure: '#ffffff', parchment: '#f6f0e2', sage: '#eef4ef' };
+  if(look!=='classic'){metaTheme.content=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();return;}
   metaTheme.content = isDark ? (typo.darkSkin === 'warm' ? '#171513' : '#141816') : (lightMap[typo.paper] || '#fcfbf8');
 }
 function applyTypo() {
   const r = document.documentElement.style;
-  r.setProperty('--read-font', typo.font === 'serif' ? 'var(--font-serif)' : 'var(--font-sans)');
+  applyType();
   r.setProperty('--read-size', typo.size + 'px');
   r.setProperty('--read-lh', String(typo.lh));
-  document.documentElement.dataset.ambient = typo.ambient;
+  document.documentElement.dataset.look=look;
+  document.documentElement.dataset.ambient = look!=='classic'?'clean':typo.ambient;
   document.documentElement.dataset.paper = typo.paper;
   document.documentElement.dataset.darkSkin = typo.darkSkin;
   syncThemeColor();
   pcbEngine?.syncColors();
-  pcbEngine?.setMode(typo.ambient);
+  pcbEngine?.setMode(document.documentElement.dataset.ambient);
 }
 applyTypo();
-syncFocusBtn();
+syncRailButton();
 
 function typoModalBody() {
   const chip = (k, val, label, active) =>
     `<button type="button" class="typo-chip${active ? ' is-active' : ''}" onclick="setTypo('${k}', ${typeof val === 'string' ? `'${val}'` : val})">${label}</button>`;
   return `
-    <div class="typo-group"><div class="typo-label">护眼纸底（浅色模式）</div><div class="typo-chips">
+    ${appearanceControls()}
+    ${look==='classic' ? `    <div class="typo-group"><div class="typo-label">护眼纸底（浅色模式）</div><div class="typo-chips">
       ${chip('paper', 'cream', '宣纸米白', typo.paper === 'cream')}${chip('paper', 'pure', '极简纯白', typo.paper === 'pure')}${chip('paper', 'parchment', '护眼羊皮', typo.paper === 'parchment')}${chip('paper', 'sage', '豆沙护眼绿', typo.paper === 'sage')}
     </div></div>
     <div class="typo-group"><div class="typo-label">深色皮肤（深色模式）</div><div class="typo-chips">
@@ -3593,8 +3872,10 @@ function typoModalBody() {
     <div class="typo-group"><div class="typo-label">背景动效</div><div class="typo-chips">
       ${chip('ambient', 'pcb', 'PCB 脉冲电路', typo.ambient === 'pcb')}${chip('ambient', 'aurora', '晨雾流光', typo.ambient === 'aurora')}${chip('ambient', 'clean', '纯粹纸感', typo.ambient === 'clean')}
     </div></div>
+` : ''}
     <div class="typo-group"><div class="typo-label">正文字体</div><div class="typo-chips">
-      ${chip('font', 'sans', '现代无衬线 (Noto Sans SC)', typo.font === 'sans')}${chip('font', 'serif', '精装宋体 (Noto Serif SC)', typo.font === 'serif')}
+      ${chip('font', 'auto', '跟随主题', typo.font==='auto')}
+      ${chip('font', 'sans', '无衬线', typo.font === 'sans')}${chip('font', 'serif', '宋体', typo.font === 'serif')}
     </div></div>
     <div class="typo-group"><div class="typo-label">正文字号</div><div class="typo-chips">
       ${chip('size', 15, '紧凑 15px', typo.size === 15)}${chip('size', 16.5, '舒适 16.5px', typo.size === 16.5)}${chip('size', 18, '大字 18px', typo.size === 18)}
@@ -3613,18 +3894,20 @@ function setTypo(k, v) {
   if (body) body.innerHTML = typoModalBody();
 }
 function resetTypo() {
-  typo = { font: 'sans', size: 16.5, lh: 1.88, ambient: 'pcb', paper: 'cream', darkSkin: 'forest' };
+  typeChoice='auto';try{localStorage.embedHub_typeface='auto'}catch{}look='gpt';try{ localStorage.embedHub_look=look; localStorage.embedHub_theme=''; }catch{}
+  applyTheme('');
+  typo = { font: 'auto', size: 16.5, lh: 1.88, ambient: 'pcb', paper: 'cream', darkSkin: 'forest' };
   applyTypo();
   try { localStorage.setItem(TYPO_KEY, JSON.stringify(typo)); } catch {}
   const body = document.getElementById('typo-modal-body');
   if (body) body.innerHTML = typoModalBody();
-  showToast('已恢复默认排版、纸底与背景动效');
+  renderNavigation();updateShellTitle();showToast('已恢复默认外观');
 }
-function openTypoModal() { if (catalog.open) catalog.close(); popup('阅读排版与护眼外观', `<div id="typo-modal-body">${typoModalBody()}</div>`); }
+function openTypoModal() { if (catalog.open) catalog.close(); popup('外观与阅读设置', `<div id="typo-modal-body">${typoModalBody()}</div>`); }
 function openShortcutsModal() {
   if (catalog.open) catalog.close();
   const rows = [
-    ['⌘ K / Ctrl K', '全局极速搜索'], ['F', '切换专注沉浸模式'], ['?', '打开快捷键速查'], ['Esc', '关闭弹窗 / 退出专注'],
+    ['⌘ K / Ctrl K', '全局极速搜索'], ['?', '打开快捷键速查'], ['Esc', '关闭弹窗'],
     ['J / K', '题库：上下定位题目'], ['Enter / Space', '题库：展开或收起当前题'], ['D / R', '题库：已掌握 / 待复习'], ['C', '题库：切换挖空背诵'],
     ['← / →', '闪卡与复盘：切题'], ['Space', '闪卡：翻面 / 看答案']
   ];
@@ -3758,7 +4041,7 @@ function followPath(hash) {
 }
 
 /* Folder Tree State */
-let openFolders = new Set(['root-notes', 'root-bank']);
+let openFolders = new Set(['root-notes','proj-0']);
 try { const f = localStorage.getItem(FOLDERS_KEY); if (f) openFolders = new Set(JSON.parse(f)); } catch {}
 function saveFolders() { try { localStorage.setItem(FOLDERS_KEY, JSON.stringify([...openFolders])); } catch {} }
 function allFolderKeys() {
@@ -3791,12 +4074,31 @@ function treeFolder(key, label, count, childrenHtml, isSub = false) {
     <div class="tree-children">${childrenHtml}</div>
   </details>`;
 }
+// Keep note indices stable for bookmarks, edits and browser history.
+function orderedNotes(project) {
+  const digits = '零一二三四五六七八九';
+  const toNumber = token => {
+    if (/^\d+$/.test(token)) return Number(token);
+    const [t, u] = token.split('十');
+    return u === undefined ? digits.indexOf(t) :
+      (t ? digits.indexOf(t) : 1) * 10 + (u ? digits.indexOf(u) : 0);
+  };
+  return project.notes.map((n, j) => {
+    const match = n[0].match(/^\s*(?:第\s*(\d+|[一二三四五六七八九十]{1,3})\s*课|(?:第\s*)?(\d+)(?:[、．]|\.(?!\d)))/);
+    const order = match ? toNumber(match[1] || match[2]) : Infinity;
+    const topic = match ? n[0].slice(match[0].length).replace(/^[\s·：:—-]+/, '') : '';
+    const label = order > 0 && order <= 99 && topic
+      ? '第' + (order < 10 ? digits[order] : (order < 20 ? '' : digits[Math.floor(order/10)]) + '十' + (digits[order%10] === '零' ? '' : digits[order%10])) + '课 · ' + topic
+      : n[0];
+    return {n, j, order, label};
+  }).sort((a,b) => a.order - b.order || a.j - b.j);
+}
 function folderTreeMarkup() {
   const allOpen = allFolderKeys().some(k => openFolders.has(k));
   const introChildren = treeFileLink('#self', 'doc', '自我介绍 (讲稿)') + treeFileLink('#self-oral', 'clock', '自我介绍 · 60s 口述', '60s') +
     projects.map((p, i) => treeFileLink('#proj-oral/' + i, 'clock', p.title + ' · 90s 口述', '90s')).join('');
   const noteChildren = projects.map((p, i) => {
-    const items = p.notes.map((n, j) => treeFileLink('#note/' + i + '/' + j, 'doc', n[0])).join('');
+    const items = orderedNotes(p).map(({label,j}) => treeFileLink('#note/' + i + '/' + j, 'doc', label)).join('');
     return treeFolder('proj-' + i, num(i) + ' ' + p.title, p.notes.length, items, true);
   }).join('');
   const bankChildren = chapters.map((cName, c) => {
@@ -3846,6 +4148,7 @@ function catalogMarkup() {
     <nav class="nav-list" aria-label="个人资料">${renderItems([['resume', '我的简历', 'doc', '本地'], ['fav', '我的收藏', 'star', (fav.length + userHighlights.length) ? String(fav.length + userHighlights.length) : '']])}</nav>
     <div class="side-divider"></div>${folderTreeMarkup()}`;
 }
+let studyToolsOpen=false;
 function renderNavigation() {
   ensureActiveFoldersOpen();
   const prevTop = shelf.querySelector('.side-scroll')?.scrollTop || 0;
@@ -3877,12 +4180,20 @@ function renderNavigation() {
         <input type="range" class="ambience-vol" min="0" max="1" step="0.05" value="${ambienceVol}" oninput="setAmbienceVol(this.value)" aria-label="氛围音音量">
       </div>
     </div>`;
+  const profile=shelf.querySelector('.author-top');
+  if(look!=='classic'){
+    const btn=document.createElement('button');btn.type='button';btn.className='study-toggle';btn.title='计时器和白噪音';
+    btn.setAttribute('aria-expanded',String(pomoRunning||ambienceMode!=='off'||studyToolsOpen));
+    btn.onclick=()=>{studyToolsOpen=btn.getAttribute('aria-expanded')!=='true';btn.setAttribute('aria-expanded',String(studyToolsOpen))};
+    profile.before(btn);btn.append(profile);btn.insertAdjacentHTML('beforeend',ic('clock'));
+  }
+  simplifyMenu(shelf.querySelector('.side-scroll'));
   bindFolderListeners(shelf);
   updatePomoUI();
   const sc = shelf.querySelector('.side-scroll');
   if (sc) sc.scrollTop = prevTop;
 }
-function renderDrawerContent() { catalogLinks.innerHTML = catalogMarkup(); bindFolderListeners(catalogLinks); }
+function renderDrawerContent() { catalogLinks.innerHTML = catalogMarkup(); simplifyMenu(catalogLinks);bindFolderListeners(catalogLinks); }
 function openDirectory() {
   renderDrawerContent(); showSheet(catalog, document.getElementById('directory-trigger'));
   (catalogLinks.querySelector('[aria-current="page"]') || catalogLinks.querySelector('a.nav-item'))?.focus({ preventScroll: true });
@@ -4030,7 +4341,7 @@ function renderHub() {
     const foldersHtml = projects.map((p, i) => `
       <details class="note-folder-card" ${i === 0 ? 'open' : ''}>
         <summary>${ic('right', 'tree-chevron')}${ic('folder', 'tree-icon-folder')}<span class="note-folder-meta"><span class="intro-title-line"><b>${esc(p.title)}</b><span class="stack-pill">${esc(p.stack)}</span></span><small>${esc(p.focus)}</small></span><span class="tree-count">${p.notes.length}</span></summary>
-        <div class="note-folder-body">${p.notes.map((n, j) => `<a class="note-folder-item" href="#note/${i}/${j}">${ic('doc')}<span>${esc(n[0])}</span></a>`).join('')}
+        <div class="note-folder-body">${orderedNotes(p).map(({label,j}) => `<a class="note-folder-item" href="#note/${i}/${j}">${ic('doc')}<span>${esc(label)}</span></a>`).join('')}
           <div class="note-folder-foot"><a href="#group/${i}">进入目录 · 管理笔记</a><a href="#proj-oral/${i}">90 秒口述演练</a></div>
         </div>
       </details>`).join('');
@@ -4057,20 +4368,20 @@ function renderCollection() {
   if (!p) { go('notes'); return; }
   view.innerHTML = head(p.title, '我的项目笔记', '#notes') +
     '<div class="volume-head"><h2>学习笔记</h2><button class="plain-link" onclick="editNote(' + group + ', -1)">+ 新建笔记</button></div>' +
-    (p.notes.map((n, j) => row('#note/' + group + '/' + j, n[0])).join('') || '<p class="empty">还没有笔记，点击右上方「+ 新建笔记」开始记录。</p>');
+    (orderedNotes(p).map(({label,j}) => row('#note/' + group + '/' + j, label)).join('') || '<p class="empty">还没有笔记，点击右上方「+ 新建笔记」开始记录。</p>');
 }
 
 function renderNotePage() {
   const p = projects[group], n = p?.notes[idx];
   if (!n) { go('notes'); return; }
-  view.innerHTML = noteHeader(n[0], p.title + ' · ' + p.stack) +
+  view.innerHTML = noteHeader(orderedNotes(p).find(item=>item.j===idx).label, p.title + ' · ' + p.stack) +
     `<div class="bank-actions">${favoriteButton()}<button class="tool" onclick="downloadCurrentNote()">${ic('down')}导出 Markdown</button><button class="tool" onclick="editNote(${group},${idx})">${ic('edit')}编辑笔记</button>${p.notes.length > 1 ? `<button class="tool" onclick="deleteNote(${group},${idx})">删除</button>` : ''}</div>` +
     '<article class="prose original">' + fmt(n[1]) + '</article>';
 }
 function editNote(gi, nj) {
   const p = projects[gi], existing = nj >= 0 ? p.notes[nj] : null;
   popup(existing ? '编辑笔记' : '新建笔记 · ' + p.title, `
-    <label>标题<input id="note-t" value="${esc(existing ? existing[0] : '')}" placeholder="例如：DMA 环回驱动调试总结"></label>
+    <label>标题<input id="note-t" value="${esc(existing ? existing[0] : '')}" placeholder="例如：第四课 · DMA 环回驱动调试"></label>
     <label>正文（支持 Markdown 与代码块）<textarea id="note-b">${esc(existing ? existing[1] : '')}</textarea></label>
     <div class="edit-foot"><button class="btn-secondary" type="button" onclick="modal.close()">取消</button><button class="btn-primary" type="button" onclick="saveNoteForm(${gi},${nj})">保存笔记</button></div>
   `);
@@ -4486,6 +4797,7 @@ function applyTheme(theme) {
   if (theme === 'light' || theme === 'dark') document.documentElement.setAttribute('data-theme', theme);
   else document.documentElement.removeAttribute('data-theme');
   const isDark = theme === 'dark' || (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  document.documentElement.dataset.tone=isDark?'dark':'light';
   document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
   syncThemeColor();
   const btn = document.getElementById('theme-btn');
@@ -4510,6 +4822,7 @@ function toggleTheme() {
   commit();
 }
 try { applyTheme(localStorage.getItem(THEME_KEY) || ''); } catch { applyTheme(''); }
+prefSystem.addEventListener('change',()=>{if(!document.documentElement.hasAttribute('data-theme')){applyTheme('');pcbEngine?.syncColors();}});
 
 function openBackupModal() {
   popup('学习数据备份与恢复', `
@@ -4596,7 +4909,7 @@ function initPcbCanvas() {
   const canvas = document.getElementById('pcb-canvas'); if (!canvas) return null;
   const ctx = canvas.getContext('2d'); if (!ctx) return null;
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let w = 0, h = 0, dpr = 1, traces = [], pads = [], pulses = [], pointerX = -9999, pointerY = -9999, rafId = 0, lastTs = 0, mode = typo.ambient || 'pcb', colors = {};
+  let w = 0, h = 0, dpr = 1, traces = [], pads = [], pulses = [], pointerX = -9999, pointerY = -9999, rafId = 0, lastTs = 0, mode = document.documentElement.dataset.ambient || 'pcb', colors = {};
   function syncColors() {
     const cs = getComputedStyle(document.documentElement), isDark = cs.colorScheme === 'dark' || document.documentElement.getAttribute('data-theme') === 'dark';
     const warm = isDark && typo.darkSkin === 'warm';
@@ -4698,6 +5011,7 @@ function render() {
   else if (page === 'resume') renderResume();
   else if (page === 'bank') renderStudyBank();
   view.dataset.area = page;
+  updateShellTitle();
   view.dataset.cloze = clozeMode ? 'true' : 'false';
   document.title = (view.querySelector('h1')?.textContent || '嵌入式学习手册') + ' · EmbedHub';
   requestAnimationFrame(updateReadProgress);
@@ -4750,8 +5064,6 @@ document.addEventListener('keydown', event => {
 
   if (!event.metaKey && !event.ctrlKey && !event.altKey && !event.isComposing) {
     if (event.key === '?') { event.preventDefault(); openShortcutsModal(); return; }
-    if (event.key.toLowerCase() === 'f') { event.preventDefault(); toggleFocusMode(); return; }
-    if (event.key === 'Escape' && focusMode) { event.preventDefault(); toggleFocusMode(false); return; }
     if (isStudyBank()) {
       const rows = [...document.querySelectorAll('#qa .q')];
       if (rows.length) {
