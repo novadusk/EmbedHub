@@ -1,113 +1,101 @@
 <div align="center">
 
-# EmbedHub · 嵌入式学习手册
+# EmbedHub · 嵌入式学习工作台
 
-**纯前端离线 · 零隐私依赖 · 高颜值护眼交互学习工作台**
+**按项目整理笔记，按问题练习表达。一个 HTML 文件，从读代码用到面试复盘。**
 
-> 🚀 **在线体验（GitHub Pages）**：[https://novadusk.github.io/EmbedHub/](https://novadusk.github.io/EmbedHub/)  
-> 💡 日常自用开源中——不用折腾环境，也可直接让 AI Agent 帮你一键部署并导入自己的资料与 `.md` 题库；如果好用欢迎点亮 **Star** 或提 **PR** 一起完善！
-
-[![Pure HTML](https://img.shields.io/badge/Single%20HTML-Pure%20Frontend-2c5b45?style=flat-square)](#)
-[![Zero Backend](https://img.shields.io/badge/Zero%20Backend-LocalStorage-4e5953?style=flat-square)](#)
-[![GitHub Pages](https://img.shields.io/badge/Deploy-GitHub%20Pages-b4691e?style=flat-square)](https://novadusk.github.io/EmbedHub/)
-
-<br>
-
-![浅色宣纸首页](docs/screenshots/01-home-light.png)
+[在线体验](https://novadusk.github.io/EmbedHub/)　·　[下载离线版 ZIP](https://github.com/novadusk/EmbedHub/archive/refs/heads/main.zip)　·　[查看示例题库](docs/example-bank.md)　·　[反馈建议](https://github.com/novadusk/EmbedHub/issues)
 
 </div>
 
----
+[![GPT 浅色界面，左侧按项目展开课程，右侧显示笔记目录和口述演练入口](docs/screenshots/project-lessons.png)](https://novadusk.github.io/EmbedHub/)
 
-## ✨ 为什么做这个项目？
+我给几个项目都写过「第一课」。过一阵子再看，光凭这三个字，根本想不起哪一篇讲的是传感器，哪一篇讲的是系统通信。
 
-很多技术笔记或刷题网页要么 UI 像后台管理系统一样冰冷刺眼，要么动效喧宾夺主、或者强依赖云端账号。**EmbedHub** 是一个专为**长时间阅读与刷题**打造的离线单文件工作台——无需任何后端与数据库，打开即用，所有笔记、题库、闪卡与学习进度完全保存在你自己的浏览器本地。
+现在我把项目放在左边，把每一课要解决的问题写进标题。比如复习驱动时，先看一眼「应用没收到数据，能断定传感器坏了吗？」试着自己讲一遍，再打开笔记，对照代码和日志查漏补缺。
 
-### 新版项目目录与阅读外观
+公开版带有示例项目和 6 道练习题。你可以直接改成自己的内容，无需注册、安装依赖或搭建后端。
 
-展开左侧项目就能看到课程。新建笔记时，标题可以写成「第一课 · 从传感器到应用层」「第 02 课 · I²C 调试」或「10. 综合复盘」。侧栏和笔记目录会按课号排列，未编号的笔记排在后面。排序保留原有笔记索引。已有本地数据的用户会继续看到自己的笔记。
+## 第一次打开，试试这条复习路线
 
-右上角 **Aa** 可选择 GPT、Claude、Antigravity 风格或经典纸张，支持浅色、深色和跟随系统。以上为独立设计的近似风格。公开版优先使用本机已安装的字体，缺少时使用系统字体。示例内容仅供演示，不含个人对话或简历。
+| 想做什么 | 在哪里操作 |
+| --- | --- |
+| **从一节课开始** | 展开左侧「核心项目 01 · 驱动与外设」，打开第二课看 I²C 调试命令。点左上角可收起侧栏。 |
+| **把疑问写成笔记** | 选「全部笔记与新建」→「新建笔记」，写下现象、排查过程和证据。单篇笔记可导出为 Markdown。 |
+| **合上答案再试一次** | 在「八股练习」里用挖空模式回忆关键词，标出需要复习的题。按 `?` 查看快捷键。 |
+| **练到能讲出来** | 在「面试介绍」里练 60 秒自我介绍或 90 秒项目口述。翻追问闪卡后，按「秒答 / 模糊 / 再练」自评。 |
+| **留下下次要练的问题** | 在「面试复盘」里记下被追问的细节。下次从没讲清楚的地方开始。 |
 
-### 核心功能一览
+### 课号写进标题，目录自动排序
 
-- **经典纸张主题的护眼阅读与动效外观**
-  - **4 款浅色护眼纸底**：宣纸米白 / 极简纯白 / 护眼羊皮 / 豆沙护眼绿
-  - **2 款深色夜间皮肤**：深夜墨绿 / **暖灯炭黑（Warm Charcoal）**
-  - **3 档背景动效**：PCB 脉冲电路画布（支持指针微光感应）/ 晨雾流光 / 纯粹纸感
-  - 正文字体（现代无衬线 / 精装宋体）、字号与行距实时预览调节
-- **可自定义 & 导入的 Markdown 题库**
-  - 默认内置 **6 道精选示范题**，可直接体验 **C/C++ 语法高亮**（带语言标与一键复制）、**点击挖空背诵**、**遗忘曲线应回炉筛选** 与 **全键盘 `J/K/Enter/D/R/C/?` 刷题**
-  - 支持在网页内 **`+ 新增题目`**、**一键导入你自己的 `.md` 题库**，也可导出标准模板 `.md`
-- **3D 追问闪卡 & 面试复盘本**
-  - 支持 CSS 3D 翻卡演练（`Space` 翻面、`← / →` 切题）+ **「秒答 / 模糊 / 再练」** 三档熟练度自评
-  - 支持随时新建个人项目笔记、自定义 60s/90s 口述演练稿与面试复盘记录本
-- **沉浸自习工具箱**
-  - 点左上角的侧栏按钮展开或收起项目目录，窄屏使用抽屉导航
-  - 侧栏内置 **番茄钟（`25m / 45m / 15m / 正计时`）** 与 **离线 Web Audio 白噪音（棕噪 / 细雨）**
-  - 划词高亮标亮摘录、**本地浏览器简历 PDF 对比预览（零上传）**、**全量 JSON 一键备份与恢复**
+同一个项目里，下面三种标题可以混用。即使先写第十课，再补第二课，侧栏和笔记目录也会按数字顺序显示。
 
----
-
-## 📸 实机界面预览
-
-| 暖灯炭黑夜读（PCB 暖金流光） | 代码高亮与挖空背诵模式 |
-| :---: | :---: |
-| ![暖灯炭黑首页](docs/screenshots/02-home-warm-dark.png) | ![语法高亮与挖空背诵](docs/screenshots/03-bank-cloze-code.png) |
-
-| 3D 追问闪卡与三档自评 | 护眼纸底与动效外观设置 |
-| :---: | :---: |
-| ![3D 追问闪卡](docs/screenshots/04-flashcard-3d.png) | ![外观与排版设置](docs/screenshots/05-appearance-modal.png) |
-
----
-
-## 🚀 方法 A：1 分钟免费部署到 GitHub Pages（推荐）
-
-本项目为**纯静态网页**，直接把本仓库推上 GitHub 即可免费拥有自己的在线学习网址（电脑 / iPad / 手机均可使用）：
-
-### 1. 网页端拖拽上传（零命令行）
-1. 登录 GitHub，点击右上角 `+` -> **New repository**，新建一个 **Public** 仓库（例如 `embedded-learning-hub`）。
-2. 将本目录中的 `index.html`、`README.md` 和 `docs/` 文件夹一并上传到仓库根目录并 Commit。
-3. 打开仓库 **Settings -> Pages**，在 **Build and deployment** 下：
-   - Source 选择 `Deploy from a branch`
-   - Branch 选择 `main` 与 `/ (root)`，点击 **Save**。
-4. 等待约 1 分钟刷新页面，即可获得 `https://<你的用户名>.github.io/<仓库名>/` 在线链接！
-
-### 2. 或使用 Git 命令行推送
-```bash
-git init
-git add index.html README.md docs
-git commit -m "init: EmbedHub offline study workspace"
-git branch -M main
-git remote add origin https://github.com/<你的用户名>/<仓库名>.git
-git push -u origin main
+```text
+驱动与外设
+├── 第一课 · 从传感器到应用层
+├── 第 02 课 · I²C 总线与驱动调试
+├── 10. 综合复盘
+└── 常用命令速查
 ```
-然后再按上面第 3 步开启 `Pages` 即可。
 
----
+没写课号的笔记排在课程之后，适合放命令、术语和参考资料。每个项目独立排序。
 
-## 📝 导入自己的 Markdown 题库格式
+## 选一个适合阅读的界面
 
-在题库页点击 **「导入 .md 题库」**，支持标准三级标题结构（标题末尾带 `★` 会自动识别为高频重点）：
+右上角 **Aa** 可以切换 **GPT、Claude、Antigravity、经典纸张** 四种风格。每种都支持浅色、深色和跟随系统。侧栏和正文的字体可以跟随主题，也能单独调整正文字号与行距。
+
+| Claude · 浅色阅读 | Antigravity · 深色代码 |
+| :---: | :---: |
+| [![Claude 暖色背景上的排查笔记](docs/screenshots/claude-note.png)](docs/screenshots/claude-note.png) | [![Antigravity 深色模式中的 I²C 命令与复制按钮](docs/screenshots/antigravity-code.png)](docs/screenshots/antigravity-code.png) |
+
+<details>
+<summary><strong>展开查看外观设置和经典纸张选项</strong></summary>
+
+![主题、明暗、字体和字号设置](docs/screenshots/appearance-dark.png)
+
+经典纸张保留宣纸米白、极简纯白、护眼羊皮、豆沙护眼绿，以及深夜墨绿和暖灯炭黑两款夜读配色。背景可选 PCB 脉冲电路、晨雾流光或静态纸面。
+
+三种以产品命名的风格均为独立设计。公开版优先使用本机字体，缺少对应字体时会使用系统备用字体。
+
+</details>
+
+## 换成自己的 Markdown 题库
+
+> [!IMPORTANT]
+> **导入会替换当前题库，并重置已掌握、待复习标记和间隔复习记录。** 有学习记录时，先用右上角的备份按钮导出 JSON。只想补一道题，选「新增题目」即可。
+
+1. 打开「八股练习」，点击「模板 .md」下载模板，也可以参考[这份含代码的双题示例](docs/example-bank.md)。
+2. 第一行用 `#` 写题库名，后续用 `#` 分章、`##` 分小节、`###` 写问题。题目加 `★` 可标为高频，答案用 `**加粗**` 标出想练习回忆的关键词。
+3. 保存为 UTF-8 编码的 `.md` 文件，点击「导入 .md 题库」，核对提示中的题目数量。
 
 ```markdown
-# 第一章 章节标题
+# 我的嵌入式面试题库
 
-## 1.1 小节名称
+# Linux 驱动
 
-### 1. 你的面试问题标题 ★
-**核心结论：第一段加粗文字会自动渲染为口述要点总结框。**
+## 传感器调试
 
-这里是详细原理展开与代码示例：
-```c
-int example_init(void) { return 0; }
-```
+### 1. 应用没读到数据，能断定传感器坏了吗？ ★
+
+**先找出数据在哪一步停了。** 把设备状态、驱动日志和应用返回值按时间对齐。
 ```
 
----
+## 离线使用、备份与迁移
 
-## 🔒 隐私与数据说明
+- **本机使用**　[下载 ZIP](https://github.com/novadusk/EmbedHub/archive/refs/heads/main.zip)，解压后用浏览器打开 `index.html`。日常使用只需这一个文件。联网时页面会尝试加载 Google Fonts，离线时会使用本机字体。
+- **换电脑或浏览器**　学习数据保存在当前浏览器的 `localStorage`。在线版和本地文件各自保存，设备之间不会自动同步。先在原页面导出 JSON，再到新页面恢复。恢复会写入备份中的数据，建议先备份目标页面。
+- **更新版本**　替换文件、移动路径或清理浏览器数据前先导出备份。复制 `index.html` 本身不会带走浏览器里的笔记。
+- **预览简历**　PDF 只在当前页面内存中预览，不随 JSON 导出。备份可能包含自我介绍、笔记和面试记录，请保存在私人目录。
 
-- 本项目**不包含任何个人隐私数据、统计埋点或第三方追踪脚本**。
-- 所有刷题进度、个人名片、自定义项目笔记、闪卡、高亮摘录及导入的 `.md` 题库，均仅存储在访客**自己浏览器的 `localStorage`** 中。
-- 「我的简历」本地预览仅在浏览器内存中读取并渲染，**绝不向任何网络接口上传文件**。
+<details>
+<summary><strong>可选：发布自己的 GitHub Pages 版本</strong></summary>
+
+将公开版 `index.html` 放到自己仓库的根目录并提交。在仓库的 **Settings → Pages** 中选择 **Deploy from a branch**，指定 `main` 和 `/ (root)`，保存后等待部署完成。
+
+只需发布网页文件。请勿把个人简历、私人题库或 JSON 备份提交到公开仓库。
+
+</details>
+
+## 一起改进 EmbedHub
+
+如果遇到课号排序、题库解析或手机排版问题，欢迎[提交 Issue](https://github.com/novadusk/EmbedHub/issues)。附上浏览器、复现步骤和一小段脱敏示例，通常就能说明问题。也欢迎直接提交 PR。
