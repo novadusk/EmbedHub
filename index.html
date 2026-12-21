@@ -6,6 +6,7 @@
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#fcfbf8">
 <meta name="referrer" content="no-referrer">
+<meta name="embedhub-version" content="1.0.0">
 <title>嵌入式学习手册 · EmbedHub</title>
 <style>
 :root {
@@ -3385,6 +3386,34 @@ dialog[open]::backdrop { opacity: 1; transition-duration: 0.22s; }
 @media(prefers-reduced-motion:no-preference){.labTrack button{transition:background .25s,color .25s}}
 @media(max-width:600px){.labTrack button{font-size:14px}.labControls{gap:6px}.labControls button{padding:9px 12px}.topbar .search-trigger,.topbar #backup-btn{display:none!important}.topbar-actions{flex-shrink:0}#work-title{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
 </style>
+<style>
+/* Version reminders stay out of the reading area. */
+#release-notice[hidden],#release-panel [hidden]{display:none!important}
+#release-notice{display:inline-flex;align-items:center;gap:5px;border-radius:24px;color:var(--signal);background:color-mix(in srgb,var(--signal) 9%,transparent);padding:7px 12px;font:500 13px var(--font-sans);white-space:nowrap;cursor:pointer}
+#release-notice svg,.release-entry svg{width:17px;height:17px}
+#release-panel{font:14px/1.65 var(--font-sans);color:var(--ink);overflow-wrap:anywhere}
+#release-panel button{font:inherit;cursor:pointer}
+#release-panel .release-head,#release-panel .release-pref{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#release-panel .release-head strong{font-size:19px;letter-spacing:-.02em}
+#release-panel small{color:var(--dim);display:block;font-size:13px}
+#release-panel .release-head button,#release-panel .release-buttons button{padding:8px 15px;border-radius:24px;background:var(--soft);color:var(--ink);white-space:nowrap}
+#release-panel .release-summary{padding:14px 0;color:var(--secondary)}
+#release-panel .release-summary ul{padding-left:21px;margin:5px 0 12px;color:var(--ink)}
+#release-panel .release-summary li{padding:3px 0}
+#release-panel .release-buttons{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+#release-panel .release-buttons .primary-update{background:var(--ink);color:var(--bg)}
+#release-panel button:disabled{opacity:.56;cursor:wait}
+#release-panel .release-pref{border-top:1px solid var(--border);padding:16px 0;cursor:pointer}
+#release-panel .release-pref input{margin:0;width:19px;height:19px;accent-color:var(--signal);flex:none}
+#release-panel .backup-first{color:var(--signal);text-decoration:underline;text-underline-offset:3px;padding:0;margin-bottom:17px}
+#release-panel button:focus-visible,#release-notice:focus-visible{outline:2px solid var(--signal);outline-offset:3px}
+@media(max-width:690px){#release-notice{padding:8px}#release-notice span{display:none}#release-panel .release-head strong{font-size:17px}}
+@media(max-width:520px){
+  #release-panel .release-buttons{display:grid;grid-template-columns:1fr 1fr}
+  #release-panel .release-buttons .primary-update{grid-column:1/-1}
+  #release-panel .release-buttons button{padding:10px 8px}
+}
+</style>
 </head>
 <body>
 <div id="ambient-bg" aria-hidden="true">
@@ -3401,6 +3430,7 @@ dialog[open]::backdrop { opacity: 1; transition-duration: 0.22s; }
     <a class="identity" href="#home" aria-label="EmbedHub 文档首页"><span class="monogram" aria-hidden="true">E</span><b translate="no">EmbedHub</b><span class="identity-divider" aria-hidden="true"></span><span class="identity-section">嵌入式学习手册</span></a>
     <span id="work-title"></span><div class="topbar-actions">
       <button class="search-trigger" aria-haspopup="dialog" type="button" onclick="searchNotes()" aria-label="搜索全部资料与题目"><span class="search-symbol" aria-hidden="true"></span><span>搜索题目、笔记、闪卡…</span><kbd>⌘ K</kbd></button>
+      <button type="button" id="release-notice" hidden aria-label="有新版，查看更新说明"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 17V7m-5 5 5-5 5 5"/></svg><span>有新版</span></button>
       <span id="workTime"></span>
       <button class="icon-btn" id="typo-btn" type="button" onclick="openTypoModal()" aria-label="阅读排版与动效外观设置"><span style="font-family:var(--font-serif);font-weight:700;font-size:14px">Aa</span><span class="btn-text">外观</span></button>
       <button class="icon-btn" id="backup-btn" type="button" onclick="openBackupModal()" aria-label="学习数据备份与恢复"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3V14M8 10L12 14L16 10M4 17V19A2 2 0 0 0 6 21H18A2 2 0 0 0 20 19V17"/></svg><span class="btn-text">备份</span></button>
@@ -4077,6 +4107,8 @@ function simplifyMenu(root){
  extra.append(links[1],links[2],links[5],links[6]);
  const backup=document.createElement('button');backup.className='nav-item';backup.innerHTML=ic('backup')+'备份与恢复';
  backup.onclick=()=>{if(catalog.open)catalog.close();openBackupModal()};
+ const release=document.createElement('button');release.className='nav-item release-entry';
+ release.innerHTML=ic('down')+'版本与更新';release.onclick=updates.open;extra.append(release);
  extra.append(backup);extra.open=!!extra.querySelector('[aria-current]');nav.append(extra);root.replaceChildren(nav);
 }
 function updateShellTitle(){
@@ -5636,7 +5668,224 @@ for (const sheet of [catalog, modal]) {
   });
 }
 if (!/Mac|iPhone|iPad/.test(navigator.platform)) { const kbd = document.querySelector('.search-trigger kbd'); if (kbd) kbd.textContent = 'Ctrl\u00A0K'; }
+// No user accounts or trackers. Local copies only contact the public site by request.
+const updates = (() => {
+  const current = document.querySelector('meta[name="embedhub-version"]').content;
+  const offline = location.protocol === 'file:';
+  const official = 'https://novadusk.github.io/EmbedHub/';
+  const base = offline ? official : new URL('./', location.href).href;
+  const localTest = ['localhost','127.0.0.1'].includes(location.hostname) &&
+                    location.pathname.startsWith('/EmbedHub/');
+  const supported = offline || base === official || localTest;
+  const entry = base + 'index.html';
+  const cacheName = 'EmbedHub:reader:' + base;
+  const stateKey = NS + 'updates.v1';
+  const notice = document.getElementById('release-notice');
+  const versionPattern = /^(0|[1-9]\d{0,5})(?:\.(0|[1-9]\d{0,5})){2}$/;
+  const hour = 3600000;
+  let prefs = {auto: !offline && supported, skip: '', later: '', until: 0};
+  let latest = null, busy = false, pinned = false, status = '', lastCheck = 0;
+  let panel = null;
+  const readPrefs = () => {
+    try {
+      const data = JSON.parse(localStorage.getItem(stateKey));
+      if (typeof data?.auto === 'boolean') prefs = data;
+    } catch { /* Settings remain usable in memory. */ }
+  };
+  readPrefs();
+  function savePrefs() {
+    try { localStorage.setItem(stateKey, JSON.stringify(prefs)); }
+    catch { showToast('浏览器未保存设置，本次选择仅在当前页面生效'); }
+  }
+  function newer(a, b) {
+    const x = a.split('.').map(Number), y = b.split('.').map(Number);
+    for (let i = 0; i < 3; i++) if (x[i] !== y[i]) return x[i] > y[i];
+    return false;
+  }
+  function shouldNotify() {
+    return prefs.auto && latest && latest.version !== prefs.skip &&
+      !(prefs.later === latest.version && Date.now() < prefs.until);
+  }
+  function paint() {
+    notice.hidden = !shouldNotify();
+    if (latest) notice.title = '发现新版本 v' + latest.version + '，查看更新说明';
+    if (!panel?.isConnected || !modal.open) return;
+    const get = id => panel.querySelector('#' + id);
+    get('release-check').disabled = busy || !supported;
+    get('release-opt').checked = prefs.auto;
+    get('release-pref').hidden = !supported;
+    get('release-later').hidden = get('release-skip').hidden = !prefs.auto;
+    get('release-state').textContent = status || (latest ? '可更新到 v' + latest.version :
+      supported ? '点击「检查更新」查看可用版本。' : '自建站点请联系站点维护者获取更新。');
+    get('release-changes').replaceChildren(...(latest?.notes || []).map(note => {
+      const line = document.createElement('li'); line.textContent = note; return line;
+    }));
+    get('release-changes').hidden = !latest;
+    get('release-actions').hidden = !latest;
+    for (const b of get('release-actions').querySelectorAll('button')) b.disabled = busy;
+    get('release-apply').textContent = pinned ? '更新并重新打开' : '下载新版 HTML';
+    get('release-help').textContent = offline ?
+      '下载会保留原文件。请先备份，关闭旧页面后用新版替换原文件，或在新文件里恢复备份。' :
+      pinned ? '当前浏览器已保存此版。更新会重新打开当前页面，请先保存编辑内容。清除站点数据可能会移除已保存的版本。' :
+      '当前页面可以继续使用。浏览器未固定此版，下次打开网址可能直接显示新版。如需保留版本，请使用离线文件。';
+  }
+  async function request(name) {
+    const abort = new AbortController();
+    const timeout = setTimeout(() => abort.abort(), 12000);
+    try {
+      const response = await fetch(base + name, {
+        cache:'no-store', credentials:'omit', referrerPolicy:'no-referrer',
+        redirect:'error', signal:abort.signal
+      });
+      if (!response.ok) throw Error('unavailable');
+      const bytes = await response.arrayBuffer();
+      if (bytes.byteLength > (name.startsWith('version.') ? 8192 : 8388608)) throw Error('size');
+      return bytes;
+    } finally { clearTimeout(timeout); }
+  }
+  // Share the first version request between initial pinning and the notification check.
+  let manifestRequest;
+  function fetchManifest() {
+    if (!manifestRequest) manifestRequest = readManifest().finally(()=>{manifestRequest=null});
+    return manifestRequest;
+  }
+  async function readManifest() {
+    const data = JSON.parse(new TextDecoder().decode(await request('version.json?t=' + Math.floor(Date.now()/60000))));
+    if (typeof data?.version !== 'string' || !versionPattern.test(data.version) ||
+        typeof data.sha256 !== 'string' || !/^[0-9a-f]{64}$/.test(data.sha256) ||
+        !Array.isArray(data.notes) || !data.notes.length || data.notes.length > 6 ||
+        !data.notes.every(n => typeof n === 'string' && n.length > 0 && n.length <= 160)) throw Error('manifest');
+    return data;
+  }
+  async function getPage(release) {
+    const bytes = await request('index.html?v=' + release.version);
+    const digest = await crypto.subtle.digest('SHA-256', bytes);
+    const hex = Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2,'0')).join('');
+    const tag = '<meta name="embedhub-version" content="' + release.version + '">';
+    if (hex !== release.sha256 || !new TextDecoder().decode(bytes.slice(0,2048)).includes(tag))
+      throw Error('mismatch');
+    return bytes;
+  }
+  // Only a complete, verified copy is written to the navigation cache.
+  function putPage(cache, bytes, version) {
+    return cache.put(entry, new Response(bytes, {headers:{
+      'Content-Type':'text/html; charset=utf-8', 'X-EmbedHub-Version':version
+    }}));
+  }
+  async function pin() {
+    if (offline || !supported || !isSecureContext || !('serviceWorker' in navigator) || !('caches' in window)) return;
+    const cache = await caches.open(cacheName);
+    const saved = await cache.match(entry);
+    if (!saved) {
+      const release = await fetchManifest();
+      if (release.version !== current) return;
+      const bytes = await getPage(release);
+      if (!await cache.match(entry)) await putPage(cache, bytes, current);
+    }
+    await navigator.serviceWorker.register(base + 'sw.js', {scope:base,updateViaCache:'none'});
+    const registration = await navigator.serviceWorker.ready;
+    if (registration.scope === base && registration.active) {
+      pinned = true;
+      paint();
+    }
+  }
+  async function check(manual = false) {
+    if (busy || !supported || (!manual && (!prefs.auto || document.hidden || Date.now()-lastCheck < hour))) return;
+    busy = true; lastCheck = Date.now(); status = '正在检查更新…'; paint();
+    try {
+      const release = await fetchManifest();
+      latest = newer(release.version, current) ? release : null;
+      status = latest ? '' : '当前已是最新版本。';
+    } catch {
+      status = '暂时无法检查更新。可以继续学习，联网后再试。';
+    } finally { busy = false; paint(); }
+  }
+  async function apply() {
+    if (!latest || busy) return;
+    const selected = latest;
+    const replace = pinned;
+    busy = true; status = '正在下载并核对 v' + selected.version + '…'; paint();
+    try {
+      const bytes = await getPage(selected);
+      if (!replace) {
+        const a = document.createElement('a');
+        a.download = 'EmbedHub-' + selected.version + '.html';
+        a.href = URL.createObjectURL(new Blob([bytes],{type:'text/html;charset=utf-8'}));
+        a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+        status = '已请求下载 v' + selected.version + '，请查看浏览器下载记录。';
+        return;
+      }
+      if (!panel?.isConnected || !modal.open) {status = '已取消切换，当前页保持不变。';return}
+      const cache = await caches.open(cacheName);
+      const saved = await cache.match(entry);
+      const version = saved?.headers.get('X-EmbedHub-Version');
+      if (version !== current && version !== selected.version) throw Error('changed');
+      study.snapshot();
+      await putPage(cache, bytes, selected.version);
+      status = '新版已准备好，正在重新打开…';
+      const url = new URL(location.href);
+      url.searchParams.set('updated',selected.version);
+      location.replace(url.href);
+    } catch (error) {
+      status = error.message === 'changed' ? '其他页面已切换版本，请重新打开工作台。' :
+        '更新未完成，当前版本仍可使用。请稍后检查更新并重试。';
+    } finally {busy = false;paint()}
+  }
+  function delay(skip) {
+    if (!latest || busy) return;
+    prefs.skip = skip ? latest.version : '';
+    prefs.later = skip ? '' : latest.version;
+    prefs.until = skip ? 0 : Date.now()+24*hour;
+    savePrefs();paint();modal.close();
+    showToast(skip ? '已跳过此版，仍可手动检查更新' : '24 小时后再提醒');
+  }
+  function open() {
+    if (catalog.open) catalog.close();
+    popup('版本与更新',
+      '<div id="release-panel"><div class="release-head"><div><small>当前版本</small><strong>EmbedHub v'+current+'</strong></div>'+
+      '<button id="release-check">检查更新</button></div>'+
+      '<div class="release-summary"><strong id="release-state" role="status"></strong><ul id="release-changes"></ul></div>'+
+      '<div id="release-actions" class="release-buttons"><button id="release-apply" class="primary-update"></button>'+
+      '<button id="release-later">明天提醒</button><button id="release-skip">跳过此版</button></div>'+
+      '<small id="release-help"></small><button class="backup-first">导出学习备份</button>'+
+      '<label class="release-pref" id="release-pref"><span>有新版时提醒我<small>'+
+      (offline ? '开启后会联网访问 EmbedHub 的 GitHub Pages，检查版本。' : '打开工作台时检查，使用中约每小时检查一次。')+
+      '只在应用内提醒，不上传笔记、题库或进度。</small></span><input id="release-opt" type="checkbox" role="switch"></label></div>');
+    panel = document.getElementById('release-panel');
+    panel.querySelector('#release-check').onclick = () => check(true);
+    panel.querySelector('#release-apply').onclick = apply;
+    panel.querySelector('#release-later').onclick = () => delay(false);
+    panel.querySelector('#release-skip').onclick = () => delay(true);
+    panel.querySelector('.backup-first').onclick = exportBackup;
+    panel.querySelector('#release-opt').onchange = e => {
+      prefs.auto=e.target.checked;savePrefs();paint();
+      if(prefs.auto)check(true);
+    };
+    paint();
+  }
+  function wake() {
+    if(!document.hidden)paint();
+    if(!document.hidden)check();
+  }
+  function start() {
+    notice.onclick = open;
+    if (!supported) return;
+    const url = new URL(location.href);
+    if (!offline && url.searchParams.get('updated') === current) {
+      url.searchParams.delete('updated'); history.replaceState(null,'',url.href);
+      showToast('已更新至 v' + current);
+    }
+    addEventListener('storage', e=>{if(e.key===stateKey){readPrefs();paint()}});
+    document.addEventListener('visibilitychange',wake);
+    addEventListener('online',()=>{lastCheck=0;wake()});
+    setInterval(wake, 15*60000);
+    pin().catch(()=>{});check();
+  }
+  return {open,start};
+})();
+
 ndInit();
+updates.start();
 if (!followPath(location.hash)) go('home');
 
 </script>
