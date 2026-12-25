@@ -1,0 +1,10 @@
+name = "embedhub-personal"
+compatibility_date = "2026-12-01"
+pages_build_output_dir = "."
+
+# 自部署时执行以下命令创建 KV 命名空间：
+#   npx wrangler kv namespace create WORKBENCH_SYNC
+# 然后取消下面注释并填入你自己的 namespace id（切勿提交真实 ID 到公开仓库）
+# [[kv_namespaces]]
+# binding = "WORKBENCH_SYNC"
+# id = "REPLACE_WITH_KV_NAMESPACE_ID"

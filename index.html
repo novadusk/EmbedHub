@@ -6,7 +6,14 @@
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#fcfbf8">
 <meta name="referrer" content="no-referrer">
-<meta name="embedhub-version" content="1.0.0">
+<meta name="embedhub-version" content="1.1.0">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.ico">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="EmbedHub">
 <title>嵌入式学习手册 · EmbedHub</title>
 <style>
 :root {
@@ -46,9 +53,9 @@
   --approach: translateY(6px);
   --turn-distance: 10px;
   --sheet-arrival: translateY(-10px) scale(0.985);
-  --font-sans: "Noto Sans SC", -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", "Microsoft YaHei", sans-serif;
+  --font-sans: "iA Writer Quattro V", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", "Microsoft YaHei", sans-serif;
   --font-serif: "Newsreader", "Noto Serif SC", Georgia, "Songti SC", "STSong", serif;
-  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --font-mono: "iA Writer Mono V", "Fira Code", "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --read-font: var(--font-sans);
   --read-size: 16.5px;
   --read-lh: 1.88;
@@ -3413,6 +3420,113 @@ dialog[open]::backdrop { opacity: 1; transition-duration: 0.22s; }
   #release-panel .release-buttons .primary-update{grid-column:1/-1}
   #release-panel .release-buttons button{padding:10px 8px}
 }
+
+/* === EmbedHub v1.1.0 Upgrades === */
+.topbar .icon-btn#focus-btn svg{width:16px;height:16px}
+@media(min-width:961px){
+  body.focus-mode .shell{grid-template-columns:1fr}
+  body.focus-mode .side{display:none}
+  body.focus-mode #doc-main{max-width:980px;margin:0 auto;width:100%}
+  body.focus-mode #focus-btn{background:var(--accent-soft);color:var(--accent);border-color:var(--accent-border)}
+}
+@media(max-width:960px){#focus-btn{display:none}}
+
+/* Sidebar micro-progress badge */
+.clean-nav .nav-item .nav-micro{margin-left:auto;font-size:11.5px;color:var(--dim);font-variant-numeric:tabular-nums;padding:1px 6px;border-radius:999px;background:color-mix(in srgb,var(--soft) 80%,transparent)}
+.clean-nav .nav-item[aria-current="page"] .nav-micro{color:var(--accent);background:color-mix(in srgb,var(--accent-soft) 90%,transparent)}
+
+/* Mobile Mini-Program Bottom Tab Bar */
+#mp-tabbar{display:none}
+@media(max-width:768px){
+  #mp-tabbar{
+    position:fixed;left:0;right:0;bottom:0;z-index:45;
+    display:grid;grid-template-columns:repeat(5,1fr);
+    background:color-mix(in srgb,var(--surface) 94%,transparent);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-top:1px solid var(--border);
+    padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));
+    box-shadow:0 -4px 18px rgba(0,0,0,.04);
+  }
+  #mp-tabbar a{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+    padding:4px 2px;border-radius:10px;text-decoration:none;
+    color:var(--dim);font-size:11px;font-weight:500;line-height:1.2;
+    transition:color .16s ease,background .16s ease;
+  }
+  #mp-tabbar a svg{width:19px;height:19px;stroke-width:1.85}
+  #mp-tabbar a[aria-current="page"]{color:var(--accent);font-weight:650}
+  #doc-main{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))!important}
+  #back-top{bottom:calc(74px + env(safe-area-inset-bottom,0px))!important}
+}
+
+/* Algorithm Dual-Mode Practice */
+.algo-shell{display:grid;grid-template-columns:minmax(250px,310px) minmax(0,1fr);gap:18px;align-items:start;margin-top:14px}
+.algo-list{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:10px;display:grid;gap:6px;position:sticky;top:72px;max-height:calc(100vh - 104px);overflow:auto}
+.algo-item{display:flex;align-items:center;gap:8px;width:100%;text-align:left;padding:9px 10px;border-radius:10px;border:1px solid transparent;background:transparent;color:var(--ink);cursor:pointer;text-decoration:none;font-size:13.5px;transition:background .15s,border-color .15s}
+.algo-item:hover{background:var(--soft)}
+.algo-item[aria-current="true"]{background:var(--accent-soft);border-color:var(--accent-border);color:var(--accent);font-weight:600}
+.algo-item .algo-title{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.algo-diff{font-size:11px;padding:1px 6px;border-radius:999px;flex-shrink:0;font-weight:600}
+.algo-diff.easy{color:#1f7a4c;background:#e6f4ec}
+.algo-diff.medium{color:#9a5b13;background:#fbf0e1}
+.algo-diff.hard{color:#a83232;background:#fbeaea}
+[data-theme="dark"] .algo-diff.easy{color:#6ee7a8;background:#193426}
+[data-theme="dark"] .algo-diff.medium{color:#fbbf6a;background:#3a2815}
+[data-theme="dark"] .algo-diff.hard{color:#fca5a5;background:#3d1c1c}
+.algo-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;border:1.5px solid var(--border-strong)}
+.algo-dot.done{background:var(--accent);border-color:var(--accent)}
+.algo-dot.review{background:var(--amber);border-color:var(--amber)}
+.algo-detail{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px 22px;min-width:0}
+.algo-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:space-between;margin-bottom:12px}
+.algo-head h2{margin:0;font-size:20px;letter-spacing:-.02em}
+.algo-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:14px}
+.algo-tag{font-size:12px;color:var(--secondary);background:var(--soft);padding:2px 8px;border-radius:999px}
+.algo-tabs{display:inline-flex;gap:4px;background:var(--soft);padding:4px;border-radius:10px;margin-bottom:16px;flex-wrap:wrap}
+.algo-tabs button{border:0;background:transparent;color:var(--secondary);font:550 13px inherit;padding:6px 12px;border-radius:7px;cursor:pointer}
+.algo-tabs button[aria-selected="true"]{background:var(--surface);color:var(--ink);box-shadow:var(--shadow-sm)}
+.algo-code{margin:0;padding:14px 16px;border-radius:11px;background:var(--rail);border:1px solid var(--border);overflow-x:auto;font:13.5px/1.62 var(--font-mono)}
+.algo-note-box{width:100%;min-height:150px;padding:12px 14px;border-radius:11px;border:1px solid var(--border);background:var(--bg);color:var(--ink);font:14px/1.65 inherit;resize:vertical}
+@media(max-width:860px){
+  .algo-shell{grid-template-columns:1fr}
+  .algo-list{position:static;max-height:240px}
+}
+
+/* Multi-company Interview Prep folders */
+.rv-toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 14px}
+.rv-toolbar .bank-search{flex:1;min-width:190px}
+.rv-filter-toggle{display:none}
+.rv-filters{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+@media(max-width:680px){
+  .rv-filter-toggle{display:inline-flex}
+  .rv-filters:not(.is-open){display:none}
+  .rv-toolbar .bank-search{width:100%;flex-basis:100%}
+}
+.co-folder{background:var(--surface);border:1px solid var(--border);border-radius:14px;margin-bottom:12px;overflow:hidden}
+.co-folder > summary{
+  list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;
+  padding:13px 16px;font-weight:650;font-size:15px;user-select:none;
+  background:color-mix(in srgb,var(--rail) 55%,var(--surface));
+}
+.co-folder > summary::-webkit-details-marker{display:none}
+.co-folder > summary .co-meta{margin-left:auto;font-size:12px;font-weight:500;color:var(--dim);font-variant-numeric:tabular-nums}
+.co-folder > summary .co-chev{width:15px;height:15px;color:var(--dim);transition:transform .18s}
+.co-folder[open] > summary .co-chev{transform:rotate(90deg)}
+.co-items{display:grid;gap:0;border-top:1px solid var(--border)}
+.co-row{display:flex;align-items:center;gap:10px;padding:11px 16px;border-bottom:1px solid color-mix(in srgb,var(--border) 65%,transparent);text-decoration:none;color:var(--ink)}
+.co-row:last-child{border-bottom:0}
+.co-row:hover{background:color-mix(in srgb,var(--soft) 55%,transparent)}
+.co-row .co-q{flex:1;min-width:0;font-size:14px;line-height:1.45}
+.filter-pill.is-active{background:var(--accent-soft)!important;color:var(--accent)!important;border-color:var(--accent-border)!important;font-weight:600}
+.co-round{font-size:11.5px;padding:2px 8px;border-radius:999px;background:var(--soft);color:var(--ink);font-weight:500;flex-shrink:0}
+.co-done{font-size:11.5px;padding:2px 7px;border-radius:999px;color:var(--accent);background:var(--accent-soft);flex-shrink:0}
+.co-todo{font-size:11.5px;padding:2px 7px;border-radius:999px;color:var(--amber);background:var(--amber-soft);flex-shrink:0}
+
+/* Optional Cloud Sync card inside Backup Modal */
+.sync-box{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--rail);border:1px solid var(--border)}
+.sync-box-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;font-size:13.5px;font-weight:600}
+.sync-status{font-size:12.5px;color:var(--secondary);margin:0 0 10px}
+.sync-actions{display:flex;flex-wrap:wrap;gap:8px}
+.sync-actions button{font-size:12.5px;padding:6px 11px}
 </style>
 </head>
 <body>
@@ -3433,6 +3547,7 @@ dialog[open]::backdrop { opacity: 1; transition-duration: 0.22s; }
       <button type="button" id="release-notice" hidden aria-label="有新版，查看更新说明"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 17V7m-5 5 5-5 5 5"/></svg><span>有新版</span></button>
       <span id="workTime"></span>
       <button class="icon-btn" id="typo-btn" type="button" onclick="openTypoModal()" aria-label="阅读排版与动效外观设置"><span style="font-family:var(--font-serif);font-weight:700;font-size:14px">Aa</span><span class="btn-text">外观</span></button>
+      <button class="icon-btn" id="focus-btn" type="button" onclick="toggleFocusMode()" aria-label="切换专注模式 (F)" title="专注模式 (F)" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3m8 0h3a2 2 0 0 0 2-2v-3"/></svg><span class="btn-text">专注</span></button>
       <button class="icon-btn" id="backup-btn" type="button" onclick="openBackupModal()" aria-label="学习数据备份与恢复"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3V14M8 10L12 14L16 10M4 17V19A2 2 0 0 0 6 21H18A2 2 0 0 0 20 19V17"/></svg><span class="btn-text">备份</span></button>
       <button class="icon-btn" id="theme-btn" type="button" onclick="toggleTheme()" aria-label="切换浅色或深色主题"></button>
     </div>
@@ -3445,6 +3560,13 @@ dialog[open]::backdrop { opacity: 1; transition-duration: 0.22s; }
     <div id="view" tabindex="-1"></div>
   </main>
 </div>
+<nav id="mp-tabbar" aria-label="移动端快捷导航">
+  <a href="#home" data-tab="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>首页</span></a>
+  <a href="#visual" data-tab="visual"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg><span>图解</span></a>
+  <a href="#bank/0" data-tab="bank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>题库</span></a>
+  <a href="#algo" data-tab="algo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg><span>算法</span></a>
+  <a href="#reviews" data-tab="reviews"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span>复盘</span></a>
+</nav>
 <dialog id="catalog" aria-labelledby="catalog-title">
   <div class="sheet-top"><h2 id="catalog-title">资料库目录</h2><button class="square" type="button" onclick="catalog.close()" aria-label="关闭目录">×</button></div>
   <div id="catalog-links"></div>
@@ -3510,6 +3632,7 @@ const defaultBankSource="# 嵌入式 Linux 核心面试题库（示例模板）\
 
 const paths = {
   left:'M15 6L9 12L15 18',chev:'M6 9L12 15L18 9',sendUp:'M12 20V4M5 11L12 4L19 11',
+  code: '<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>',
   layers:'M12 3L2 8 12 13 22 8 12 3ZM2 12L12 17L22 12M2 16L12 21L22 16',
   speak:'M20 11V12A8 8 0 0 1 12 20H10L4 22 5 17A9 9 0 1 1 20 11M8 12V10M12 14V8M16 12V10',
   cards:'M7 7H20Q22 7 22 9V19Q22 21 20 21H7Q5 21 5 19V9Q5 7 7 7ZM2 16V6Q2 3 5 3H17M10 12H17M10 16H14',
@@ -3537,7 +3660,8 @@ const paths = {
   card: 'M4 6H20V18H4ZM8 10H16M8 14H13',
   sun: 'M12 3V5M12 19V21M4.9 4.9L6.3 6.3M17.7 17.7L19.1 19.1M3 12H5M19 12H21M4.9 19.1L6.3 17.7M17.7 6.3L19.1 4.9M16 12A4 4 0 1 1 8 12A4 4 0 1 1 16 12',
   moon: 'M20 15A8 8 0 1 1 9 4A6.5 6.5 0 0 0 20 15Z',
-  backup: 'M12 3V14M8 10L12 14L16 10M4 17V19A2 2 0 0 0 6 21H18A2 2 0 0 0 20 19V17'
+  backup: 'M12 3V14M8 10L12 14L16 10M4 17V19A2 2 0 0 0 6 21H18A2 2 0 0 0 20 19V17',
+  code: 'M16 18L22 12L16 6M8 6L2 12L8 18'
 };
 
 function ic(k, c = '') {
@@ -3658,12 +3782,137 @@ try {
 } catch {}
 function saveCards() { try { localStorage.setItem(CARDS_KEY, JSON.stringify(vivaCards)); } catch {} }
 
+const ALGO_KEY = NS + 'algo_v1';
+const REVIEWS_INIT_KEY = NS + 'reviews_inited_v1';
+const SYNC_AUTO_KEY = NS + 'sync_auto_v1';
+
+const defaultAlgoProblems = [
+  {
+    id: 1,
+    title: '两数之和',
+    diff: 'easy',
+    tag: '哈希表',
+    status: 'todo',
+    idea: '遍历数组时用哈希表记录「值 → 下标」。对当前元素 nums[i]，若 target - nums[i] 已在表中，直接返回两个下标。\n\n- 时间复杂度：O(n)\n- 空间复杂度：O(n)\n- 易错点：先查表再插入，避免重复使用同一元素。',
+    code: `#include <unordered_map>
+#include <vector>
+using namespace std;
+
+vector<int> twoSum(vector<int>& nums, int target) {
+    unordered_map<int, int> seen;
+    for (int i = 0; i < (int)nums.size(); ++i) {
+        int need = target - nums[i];
+        if (seen.count(need)) return {seen[need], i};
+        seen[nums[i]] = i;
+    }
+    return {};
+}`,
+    note: '示例题：点击「导入 .md 刷题集」可批量替换成你自己的 Hot 100 / 面试算法题笔记。'
+  },
+  {
+    id: 2,
+    title: '有效的括号',
+    diff: 'easy',
+    tag: '栈',
+    status: 'todo',
+    idea: '遇到左括号入栈；遇到右括号时检查栈是否非空且栈顶匹配。最终栈必须为空。\n\n- 时间复杂度：O(n)\n- 空间复杂度：O(n)',
+    code: `#include <stack>
+#include <string>
+using namespace std;
+
+bool isValid(const string& s) {
+    stack<char> st;
+    for (char c : s) {
+        if (c == '(' || c == '[' || c == '{') st.push(c);
+        else {
+            if (st.empty()) return false;
+            char t = st.top(); st.pop();
+            if ((c == ')' && t != '(') ||
+                (c == ']' && t != '[') ||
+                (c == '}' && t != '{')) return false;
+        }
+    }
+    return st.empty();
+}`,
+    note: '嵌入式常追问：若只有一种括号且 RAM 受限，可用单个整数计数器做到 O(1) 空间。'
+  },
+  {
+    id: 3,
+    title: '反转链表',
+    diff: 'easy',
+    tag: '链表',
+    status: 'todo',
+    idea: '用 prev / cur / next 三个指针原地反转 next 指向，注意先保存 next 再修改 cur->next。\n\n- 时间复杂度：O(n)\n- 空间复杂度：O(1)',
+    code: `struct ListNode {
+    int val;
+    ListNode* next;
+    explicit ListNode(int x) : val(x), next(nullptr) {}
+};
+
+ListNode* reverseList(ListNode* head) {
+    ListNode* prev = nullptr;
+    ListNode* cur = head;
+    while (cur) {
+        ListNode* nxt = cur->next;
+        cur->next = prev;
+        prev = cur;
+        cur = nxt;
+    }
+    return prev;
+}`,
+    note: '画图检查空链表、单节点、双节点三个边界场景，基本不会写错。'
+  }
+];
+
+let algoList = JSON.parse(JSON.stringify(defaultAlgoProblems));
+let algoActiveIdx = 0;
+let algoTab = 'idea';
+let algoFilter = 'all';
+try {
+  const sa = JSON.parse(localStorage.getItem(ALGO_KEY) || 'null');
+  if (Array.isArray(sa) && sa.length) algoList = sa;
+} catch {}
+function saveAlgo() {
+  try { localStorage.setItem(ALGO_KEY, JSON.stringify(algoList)); } catch {}
+}
+
+const defaultSampleReviews = [
+  {
+    company: '示例公司 A（模板）',
+    round: '一面',
+    status: 'todo',
+    q: '字符设备驱动中 open 和 ioctl 的调用路径是怎样的？',
+    a: '（示例）面试时只提到了 file_operations，漏掉了用户态 syscall 到 VFS 查找 inode/cdev 的步骤。',
+    ref: '用户态 open/ioctl → syscall 陷入内核 → VFS 查 inode 关联的 cdev → 分发至驱动注册的 file_operations 回调。'
+  },
+  {
+    company: '示例公司 A（模板）',
+    round: '二面',
+    status: 'done',
+    q: '多线程同时写一块 DMA 环形缓冲时如何保证数据一致？',
+    a: '（示例）结合单生产者单消费者索引与内存屏障说明了避免锁竞争的思路。',
+    ref: 'SPSC 场景下配合 smp_wmb()/smp_rmb() 保证先写数据后更新写指针；跨外设非一致性 DMA 还需执行 cache clean/invalidate。'
+  }
+];
+
 let reviewsList = [];
 try {
-  const sr = JSON.parse(localStorage.getItem(REVIEWS_KEY) || 'null');
-  if (Array.isArray(sr)) reviewsList = sr;
+  const sr = localStorage.getItem(REVIEWS_KEY);
+  if (sr !== null) {
+    const parsed = JSON.parse(sr);
+    if (Array.isArray(parsed)) reviewsList = parsed;
+  } else if (!localStorage.getItem(REVIEWS_INIT_KEY)) {
+    reviewsList = JSON.parse(JSON.stringify(defaultSampleReviews));
+    localStorage.setItem(REVIEWS_INIT_KEY, '1');
+  }
 } catch {}
-function saveReviews() { try { localStorage.setItem(REVIEWS_KEY, JSON.stringify(reviewsList)); } catch {} }
+let rvQuery = '', rvStatusFilter = 'all', rvRoundFilter = 'all', rvFiltersOpen = false;
+function saveReviews() {
+  try {
+    localStorage.setItem(REVIEWS_KEY, JSON.stringify(reviewsList));
+    localStorage.setItem(REVIEWS_INIT_KEY, '1');
+  } catch {}
+}
 
 let unit = 0, filter = 'all', term = '', learned = new Set(), markedQ = new Set(), focusId = -1;
 try {
@@ -4090,9 +4339,19 @@ function simplifyMenu(root){
   const a=document.createElement('a');a.href=href;a.className='nav-item';a.innerHTML=ic(icon)+'<span>'+esc(label)+'</span>';
   if(active)a.setAttribute('aria-current','page');return a;
  };
- nav.append(links[0],action('#visual','图解课程','layers',page==='visual'),
-   action('#bank/'+unit,'练习题库','grid',page==='bank'),action('#recall','随堂自测','cards',page==='recall'),
-   action('#cards/1','追问闪卡','card',page==='cards'),links[3]);
+ const micro=(href,label,icon,active,count)=>{
+  const a=action(href,label,icon,active);
+  if(count)a.insertAdjacentHTML('beforeend','<span class="nav-micro">'+esc(count)+'</span>');
+  return a;
+ };
+ const algoDone=algoList.filter(x=>x.status==='done').length;
+ nav.append(links[0],
+   micro('#visual','图解课程','layers',page==='visual',courseDone.size+'/'+lessons.length),
+   micro('#bank/'+unit,'练习题库','grid',page==='bank',learned.size+'/'+questions.length),
+   micro('#algo','算法刷题','code',page==='algo',algoDone+'/'+algoList.length),
+   action('#recall','随堂自测','cards',page==='recall'),
+   action('#cards/1','追问闪卡','card',page==='cards'),
+   links[3]);
  const label=document.createElement('div');label.className='side-group-label';label.textContent='按项目浏览';nav.append(label);
  const folders=[...tree.querySelectorAll(':scope > details')];
  for(const i of projects.keys()){
@@ -4113,7 +4372,7 @@ function simplifyMenu(root){
 }
 function updateShellTitle(){
  const el=document.getElementById('work-title');
- el.textContent=({recall:'随堂自测',visual:'图解课程',bank:'练习题库',cards:'追问闪卡'})[page]|| (group>=0&&projects[group]&&['group','note'].includes(page)?projects[group].title:'学习工作台');
+ el.textContent=({recall:'随堂自测',visual:'图解课程',bank:'练习题库',algo:'算法刷题',cards:'追问闪卡',reviews:'面试复盘',interview:'面试复盘'})[page]|| (group>=0&&projects[group]&&['group','note'].includes(page)?projects[group].title:'学习工作台');
  const theme=document.querySelector('#typo-btn .btn-text');if(theme)theme.textContent=look==='classic'?'外观':looks[look];
 }
 
@@ -4192,7 +4451,7 @@ function openTypoModal() { if (catalog.open) catalog.close(); popup('外观与�
 function openShortcutsModal() {
   if (catalog.open) catalog.close();
   const rows = [
-    ['⌘ K / Ctrl K', '全局极速搜索'], ['?', '打开快捷键速查'], ['Esc', '关闭弹窗'],
+    ['⌘ K / Ctrl K', '全局极速搜索'], ['F', '切换专注模式（隐藏侧栏）'], ['?', '打开快捷键速查'], ['Esc', '关闭弹窗'],
     ['J / K', '题库：上下定位题目'], ['Enter / Space', '题库：展开或收起当前题'], ['D / R', '题库：已掌握 / 待复习'], ['C', '题库：切换挖空背诵'],
     ['← / →', '闪卡与复盘：切题'], ['Space', '闪卡：翻面 / 看答案']
   ];
@@ -4290,6 +4549,7 @@ function currentRouteHash() {
   if (page === 'proj-oral') return '#proj-oral/' + group;
   if (page === 'group') return '#group/' + group;
   if (page === 'note') return '#note/' + group + '/' + idx;
+  if (page === 'algo') return idx >= 0 ? '#algo/' + (idx + 1) : '#algo';
   if (page === 'interview') return '#interview/' + (Math.max(0, idx) + 1);
   return '#' + (page || 'home');
 }
@@ -4314,6 +4574,9 @@ function readPath(hash) {
   if (mNote && projects[+mNote[1]]?.notes[+mNote[2]]) return ['note', +mNote[1], +mNote[2]];
   const mRev = /^#interview\/([1-9]\d*)$/.exec(hash);
   if (mRev && +mRev[1] <= reviewsList.length) return ['interview', 0, +mRev[1] - 1];
+  const mAlgo = /^#algo\/([1-9]\d*)$/.exec(hash);
+  if (mAlgo && +mAlgo[1] <= algoList.length) return ['algo', -1, +mAlgo[1] - 1];
+  if (hash === '#algo') return ['algo', -1, 0];
   if (['intros', 'notes', 'practice', 'self', 'self-oral', 'reviews', 'resume', 'fav', 'home'].includes(hash.slice(1))) return [hash.slice(1), -1, -1];
   if (hash === '' || hash === '#') return ['home', -1, -1];
   return null;
@@ -4741,6 +5004,7 @@ function renderHome(){
    <a href="#recall" onclick="if(ndQuiz&&ndQuiz.results.length===ndQuiz.ids.length)nextQuiz()">${ic('cards')} ${active?'继续自测 · '+(ndQuiz.results.length+1)+'/'+ndQuiz.ids.length:'自测 '+Math.min(5,questions.length)+' 题'}</a>
    <button onclick="jumpRandomCard()">${ic('speak')} 追问闪卡</button>
    <a href="#visual">${ic('layers')} 图解课程</a>
+   <a href="#algo">${ic('code')} 算法刷题</a>
   </div>
   <div class="ndNext"><h2>${has?'继续学习':'今日热身'}</h2>
   <a class="ndContinue" ${has?'data-continue':''} href="${esc(next)}" title="${esc(has?resume.label:title)}">${ic(has?'recent':'spark')}<span>${esc(title)}</span>${ic('right')}</a>
@@ -5199,48 +5463,100 @@ function renderStudyBank() {
 }
 
 /* Reviews Notebook & Local Resume PDF */
+function rvNorm(r) {
+  return {
+    company: (r?.company || '常规复盘').trim() || '常规复盘',
+    round: (r?.round || '一面').trim() || '一面',
+    status: r?.status === 'done' ? 'done' : 'todo',
+    q: String(r?.q || ''),
+    a: String(r?.a || ''),
+    ref: String(r?.ref || '')
+  };
+}
 function openNewReviewModal(editIdx = -1) {
-  const existing = editIdx >= 0 ? reviewsList[editIdx] : null;
-  popup(existing ? '编辑面试复盘' : '新增面试复盘记录', `
-    <label>公司 / 轮次标签<input id="rv-co" value="${esc(existing ? existing.company : '')}" placeholder="例如：某科技 · 嵌入式一面"></label>
-    <label>面试官问题<input id="rv-q" value="${esc(existing ? existing.q : '')}" placeholder="例如：Linux 设备驱动里如何处理竞态？"></label>
-    <label>我当时的回答<textarea id="rv-a" style="min-height:90px" placeholder="简述你当时的回答思路…">${esc(existing ? existing.a : '')}</textarea></label>
-    <label>复盘标准答案 / 改进点<textarea id="rv-ref" style="min-height:110px" placeholder="梳理更完整准确的答法…">${esc(existing ? existing.ref : '')}</textarea></label>
+  const ex = editIdx >= 0 ? rvNorm(reviewsList[editIdx]) : { company: '', round: '一面', status: 'todo', q: '', a: '', ref: '' };
+  const rounds = ['一面', '二面', '三面', 'HR面', '综合复盘'];
+  popup(editIdx >= 0 ? '编辑面试复盘' : '新增面试复盘记录', `
+    <div style="display:grid;grid-template-columns:1fr 120px;gap:10px">
+      <label>公司名称<input id="rv-co" value="${esc(ex.company)}" placeholder="例如：某科技公司"></label>
+      <label>面试轮次<select id="rv-round">${rounds.map(x => `<option value="${x}"${ex.round === x ? ' selected' : ''}>${x}</option>`).join('')}</select></label>
+    </div>
+    <label>面试官问题<input id="rv-q" value="${esc(ex.q)}" placeholder="例如：Linux 设备驱动里如何处理竞态？"></label>
+    <label>我当时的回答<textarea id="rv-a" style="min-height:86px" placeholder="简述你当时的回答思路…">${esc(ex.a)}</textarea></label>
+    <label>复盘标准答案 / 改进点<textarea id="rv-ref" style="min-height:105px" placeholder="梳理更完整准确的答法…">${esc(ex.ref)}</textarea></label>
     <div class="edit-foot"><button class="btn-secondary" type="button" onclick="modal.close()">取消</button><button class="btn-primary" type="button" onclick="saveReviewForm(${editIdx})">保存复盘</button></div>
   `);
 }
 function saveReviewForm(editIdx) {
   const company = (document.getElementById('rv-co').value || '').trim() || '常规复盘';
+  const round = (document.getElementById('rv-round').value || '').trim() || '一面';
   const q = (document.getElementById('rv-q').value || '').trim();
   const a = (document.getElementById('rv-a').value || '').trim();
   const ref = (document.getElementById('rv-ref').value || '').trim();
   if (!q) { showToast('请填写面试官问题'); return; }
-  const rowObj = { company, q, a: a || '待补充当时回答。', ref: ref || '待补充复盘答案。' };
+  const status = editIdx >= 0 && reviewsList[editIdx]?.status === 'done' ? 'done' : 'todo';
+  const rowObj = { company, round, status, q, a: a || '待补充当时回答。', ref: ref || '待补充复盘答案。' };
   if (editIdx >= 0) reviewsList[editIdx] = rowObj;
   else { editIdx = reviewsList.length; reviewsList.push(rowObj); }
   saveReviews(); modal.close(); go('interview', 0, editIdx); showToast('复盘已保存');
 }
-function deleteReview(i) { forgetRecent('#interview/');reviewsList.splice(i, 1); saveReviews(); go('reviews'); showToast('已删除复盘记录'); }
+function toggleReviewStatus(i) {
+  if (!reviewsList[i]) return;
+  reviewsList[i].status = reviewsList[i].status === 'done' ? 'todo' : 'done';
+  saveReviews(); renderNavigation(); renderReviews();
+}
+function deleteReview(i) { forgetRecent('#interview/'); reviewsList.splice(i, 1); saveReviews(); go('reviews'); showToast('已删除复盘记录'); }
 
 function renderReviews() {
   if (page === 'reviews') {
-    view.innerHTML = '<div class="review-desk">' + head('面试复盘本') +
-      `<div class="bank-actions"><button type="button" class="tool" onclick="openNewReviewModal()">${ic('add')}新增复盘记录</button>${reviewsList.length ? `<a class="tool" href="#interview/1">${ic('card')}3D 翻卡复习 (${reviewsList.length} 题)</a>` : ''}</div>` +
-      (reviewsList.length ? '<div class="review-register">' + reviewsList.map((r, i) => `
-        <div class="company-entry">
-          <a class="company-title" href="#interview/${i + 1}">${ic('doc')}<span>${esc(r.q)}</span></a>
-          <span>${esc(r.company)}</span>
-          <a class="practice-pill" href="#interview/${i + 1}">练习与复盘 ›</a>
-        </div>`).join('') + '</div>' : '<p class="empty">所有面试复盘仅保存在当前浏览器本地。点击上方「+ 新增复盘记录」即可随时录入并支持 3D 翻卡巩固。</p>') + '</div>';
+    const kw = rvQuery.trim().toLowerCase();
+    const groups = new Map();
+    let totalMatched = 0, totalDone = 0;
+    reviewsList.forEach((raw, i) => {
+      const r = rvNorm(raw);
+      if (r.status === 'done') totalDone++;
+      if (rvStatusFilter !== 'all' && r.status !== rvStatusFilter) return;
+      if (rvRoundFilter !== 'all' && r.round !== rvRoundFilter) return;
+      if (kw && !(`${r.company} ${r.round} ${r.q} ${r.a} ${r.ref}`.toLowerCase().includes(kw))) return;
+      totalMatched++;
+      if (!groups.has(r.company)) groups.set(r.company, []);
+      groups.get(r.company).push({ r, i });
+    });
+    const foldersHtml = [...groups.entries()].map(([company, items]) => {
+      const doneCnt = items.filter(x => x.r.status === 'done').length;
+      return `<details class="co-folder" open>
+        <summary><svg class="co-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg><span>${esc(company)}</span><span class="co-meta">${doneCnt}/${items.length} 已掌握</span></summary>
+        <div class="co-items">${items.map(({ r, i }) => `<a class="co-row" href="#interview/${i + 1}">
+          <span class="co-round">${esc(r.round)}</span>
+          <span class="co-q">${esc(r.q)}</span>
+          <span class="${r.status === 'done' ? 'co-done' : 'co-todo'}">${r.status === 'done' ? '已掌握' : '待复习'}</span>
+        </a>`).join('')}</div>
+      </details>`;
+    }).join('');
+    view.innerHTML = '<div class="review-desk">' + head('面试复盘本（按公司目录）') +
+      `<div class="bank-actions"><button type="button" class="tool" onclick="openNewReviewModal()">${ic('add')}新增复盘记录</button>${reviewsList.length ? `<a class="tool" href="#interview/1">${ic('card')}3D 翻卡复习 (${reviewsList.length} 题)</a>` : ''}<span style="margin-left:auto;font-size:12.5px;color:var(--dim)">已掌握 ${totalDone}/${reviewsList.length}</span></div>
+      <div class="rv-toolbar">
+        <label class="bank-search">${ic('search')}<input type="search" id="rv-search" value="${esc(rvQuery)}" placeholder="搜索公司、轮次或问题…" oninput="rvQuery=this.value;renderReviews();const e=document.getElementById('rv-search');if(e){e.focus();e.setSelectionRange(e.value.length,e.value.length)}"></label>
+        <button type="button" class="tool rv-filter-toggle" onclick="rvFiltersOpen=!rvFiltersOpen;renderReviews()">${rvFiltersOpen ? '收起筛选' : '筛选'}</button>
+        <div class="rv-filters${rvFiltersOpen ? ' is-open' : ''}">
+          <button type="button" class="filter-pill${rvStatusFilter === 'all' ? ' is-active' : ''}" onclick="rvStatusFilter='all';renderReviews()">全部</button>
+          <button type="button" class="filter-pill${rvStatusFilter === 'todo' ? ' is-active' : ''}" onclick="rvStatusFilter='todo';renderReviews()">待复习</button>
+          <button type="button" class="filter-pill${rvStatusFilter === 'done' ? ' is-active' : ''}" onclick="rvStatusFilter='done';renderReviews()">已掌握</button>
+          <select aria-label="按轮次筛选" style="height:32px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--ink);padding:0 10px;font-size:12.5px" onchange="rvRoundFilter=this.value;renderReviews()">
+            ${['all', '一面', '二面', '三面', 'HR面', '综合复盘'].map(x => `<option value="${x}"${rvRoundFilter === x ? ' selected' : ''}>${x === 'all' ? '全部轮次' : x}</option>`).join('')}
+          </select>
+        </div>
+      </div>` +
+      (totalMatched ? foldersHtml : '<p class="empty">没有匹配的复盘记录。点击「新增复盘记录」录入，数据仅保存在你的浏览器或自部署云端。</p>') + '</div>';
     return;
   }
-  const n = Math.max(0, Math.min(reviewsList.length - 1, idx)), r = reviewsList[n];
-  if (!r) { go('reviews'); return; }
+  const n = Math.max(0, Math.min(reviewsList.length - 1, idx)), r = rvNorm(reviewsList[n]);
+  if (!reviewsList[n]) { go('reviews'); return; }
   const cardKey = 'interview:' + n, rated = cardRatings[cardKey] || '';
   flashcardFlipped = false;
   const bodyCard = flashcardMode ? `
     <div class="flashcard-stage"><div class="flashcard-inner" id="flashcard-inner" onclick="if(!event.target.closest('button,a'))toggleFlashcardFlip()">
-      <div class="fc-face fc-front"><h1>${esc(r.q)}</h1><span class="fc-hint">${esc(r.company)} · 点击卡片或按 Space 翻看复盘</span></div>
+      <div class="fc-face fc-front"><h1>${esc(r.q)}</h1><span class="fc-hint">${esc(r.company)} · ${esc(r.round)} · 点击卡片或按 Space 翻看复盘</span></div>
       <div class="fc-face fc-back">
         <div><div class="fc-back-title"><span>复盘对比</span><button type="button" class="pomo-btn" onclick="toggleFlashcardFlip()">翻回题目 ↺</button></div><div class="fc-back-body"><p><strong>当时回答：</strong>${esc(r.a)}</p><p><strong>复盘改进：</strong>${esc(r.ref)}</p></div></div>
         <div class="fc-ratings"><span>自评熟练度：</span>
@@ -5251,10 +5567,228 @@ function renderReviews() {
       </div>
     </div></div>` : `
     <article class="interview-paper"><h1>${esc(r.q)}</h1><details class="mine"><summary>我当时的回答</summary><p>${esc(r.a)}</p></details><details class="ref" id="viva-answer" open><summary>复盘改进回答</summary><p>${esc(r.ref)}</p></details></article>`;
-  view.innerHTML = '<div class="review-desk">' + head(r.company + ' · 现场复盘', '面试复盘本', '#reviews') +
-    `<div class="bank-actions"><button type="button" class="tool" onclick="openNewReviewModal(${n})">${ic('edit')}编辑本条</button><button type="button" class="tool" onclick="deleteReview(${n})">删除</button></div>` +
+  view.innerHTML = '<div class="review-desk">' + head(`${r.company} · ${r.round}`, '面试复盘本', '#reviews') +
+    `<div class="bank-actions"><button type="button" class="tool" onclick="toggleReviewStatus(${n})">${r.status === 'done' ? '✓ 已掌握（点此改待复习）' : '标记为已掌握'}</button><button type="button" class="tool" onclick="openNewReviewModal(${n})">${ic('edit')}编辑本条</button><button type="button" class="tool" onclick="deleteReview(${n})">删除</button></div>` +
     `<div class="paper-head"><span>第 ${n + 1} 题 / 共 ${reviewsList.length} 题</span><button type="button" class="tool" onclick="toggleFlashcardMode()">${flashcardMode ? '切回列表' : '3D 翻卡'}</button></div>${bodyCard}` +
     `<nav class="paper-pager">${n > 0 ? `<a href="#interview/${n}">← 上一题</a>` : '<span></span>'}${n + 1 < reviewsList.length ? `<a href="#interview/${n + 2}">下一题 →</a>` : '<a href="#reviews">回到复盘本 ›</a>'}</nav></div>`;
+}
+
+/* Algorithm Dual-Mode Practice (#algo) */
+function diffLabel(d) { return d === 'hard' ? '困难' : d === 'medium' ? '中等' : '简单'; }
+function renderAlgo() {
+  if (!algoList.length) {
+    algoList = JSON.parse(JSON.stringify(defaultAlgoProblems));
+    saveAlgo();
+  }
+  algoActiveIdx = Math.max(0, Math.min(algoList.length - 1, idx >= 0 ? idx : algoActiveIdx));
+  const cur = algoList[algoActiveIdx];
+  const doneCnt = algoList.filter(x => x.status === 'done').length;
+  const visible = algoList.map((item, i) => ({ item, i })).filter(({ item }) => algoFilter === 'all' || item.status === algoFilter);
+  const statusText = cur.status === 'done' ? '已 AC' : cur.status === 'review' ? '待二刷' : '未开始';
+  const tabBody = algoTab === 'code'
+    ? `<pre class="algo-code"><code>${esc(cur.code || '// 暂未填写参考代码')}</code></pre>`
+    : algoTab === 'note'
+      ? `<textarea class="algo-note-box" id="algo-note-input" placeholder="记录边界条件、时间空间复杂度或易错点…" oninput="algoList[${algoActiveIdx}].note=this.value;saveAlgo()">${esc(cur.note || '')}</textarea><p style="font-size:12px;color:var(--dim);margin-top:8px">编辑内容自动保存在浏览器本地。</p>`
+      : `<div class="prose">${renderMarkdown(cur.idea || '暂无思路说明，点击右上角「编辑」补充。')}</div>`;
+
+  view.innerHTML = head('算法双模式刷题（示例模板）') +
+    `<div class="bank-actions">
+      <button type="button" class="tool" onclick="openAlgoModal(-1)">${ic('add')}新增题目</button>
+      <label class="tool" style="cursor:pointer">${ic('backup')}导入 .md 刷题集<input type="file" accept=".md,.txt,text/markdown" hidden onchange="importAlgoMd(this)"></label>
+      <button type="button" class="tool" onclick="exportAlgoMd()">${ic('down')}导出 .md</button>
+      <button type="button" class="filter-pill${algoFilter === 'all' ? ' is-active' : ''}" onclick="algoFilter='all';renderAlgo()">全部 (${algoList.length})</button>
+      <button type="button" class="filter-pill${algoFilter === 'todo' ? ' is-active' : ''}" onclick="algoFilter='todo';renderAlgo()">未开始</button>
+      <button type="button" class="filter-pill${algoFilter === 'review' ? ' is-active' : ''}" onclick="algoFilter='review';renderAlgo()">待二刷</button>
+      <button type="button" class="filter-pill${algoFilter === 'done' ? ' is-active' : ''}" onclick="algoFilter='done';renderAlgo()">已 AC (${doneCnt})</button>
+    </div>
+    <div class="algo-shell">
+      <div class="algo-list" aria-label="算法题列表">
+        ${visible.length ? visible.map(({ item, i }) => `<a class="algo-item" href="#algo/${i + 1}" ${i === algoActiveIdx ? 'aria-current="true"' : ''}>
+          <span class="algo-dot ${esc(item.status || 'todo')}" title="${item.status === 'done' ? '已 AC' : item.status === 'review' ? '待二刷' : '未开始'}"></span>
+          <span class="algo-title">${i + 1}. ${esc(item.title)}</span>
+          <span class="algo-diff ${esc(item.diff || 'easy')}">${diffLabel(item.diff)}</span>
+        </a>`).join('') : '<p style="font-size:13px;color:var(--dim);padding:12px">当前筛选暂无题目</p>'}
+      </div>
+      <section class="algo-detail" aria-live="polite">
+        <div class="algo-head">
+          <h2>${algoActiveIdx + 1}. ${esc(cur.title)}</h2>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <button type="button" class="tool" onclick="cycleAlgoStatus(${algoActiveIdx})">${statusText} ↻</button>
+            <button type="button" class="tool" onclick="openAlgoModal(${algoActiveIdx})">${ic('edit')}编辑</button>
+            <button type="button" class="tool" onclick="deleteAlgo(${algoActiveIdx})">删除</button>
+          </div>
+        </div>
+        <div class="algo-meta">
+          <span class="algo-diff ${esc(cur.diff || 'easy')}">${diffLabel(cur.diff)}</span>
+          <span class="algo-tag">${esc(cur.tag || '通用')}</span>
+          <span class="algo-tag">${statusText}</span>
+        </div>
+        <div class="algo-tabs" role="tablist">
+          <button type="button" role="tab" aria-selected="${algoTab === 'idea'}" onclick="algoTab='idea';renderAlgo()">思路与讲解</button>
+          <button type="button" role="tab" aria-selected="${algoTab === 'code'}" onclick="algoTab='code';renderAlgo()">参考代码</button>
+          <button type="button" role="tab" aria-selected="${algoTab === 'note'}" onclick="algoTab='note';renderAlgo()">我的笔记</button>
+        </div>
+        ${tabBody}
+      </section>
+    </div>`;
+}
+function cycleAlgoStatus(i) {
+  const order = ['todo', 'review', 'done'];
+  const cur = algoList[i]?.status || 'todo';
+  algoList[i].status = order[(order.indexOf(cur) + 1) % order.length];
+  saveAlgo(); renderNavigation(); renderAlgo();
+}
+function openAlgoModal(editIdx = -1) {
+  const ex = editIdx >= 0 ? algoList[editIdx] : { title: '', diff: 'medium', tag: '数组', idea: '', code: '', note: '' };
+  popup(editIdx >= 0 ? '编辑算法题' : '新增算法题', `
+    <label>题目标题<input id="al-title" value="${esc(ex.title)}" placeholder="例如：反转链表"></label>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <label>难度<select id="al-diff">
+        <option value="easy"${ex.diff === 'easy' ? ' selected' : ''}>简单</option>
+        <option value="medium"${ex.diff === 'medium' ? ' selected' : ''}>中等</option>
+        <option value="hard"${ex.diff === 'hard' ? ' selected' : ''}>困难</option>
+      </select></label>
+      <label>标签<input id="al-tag" value="${esc(ex.tag)}" placeholder="哈希表 / 链表 / DP"></label>
+    </div>
+    <label>思路与讲解（支持 Markdown）<textarea id="al-idea" style="min-height:90px">${esc(ex.idea)}</textarea></label>
+    <label>参考代码<textarea id="al-code" style="min-height:110px;font-family:var(--font-mono);font-size:13px">${esc(ex.code)}</textarea></label>
+    <label>我的笔记<textarea id="al-note" style="min-height:70px">${esc(ex.note)}</textarea></label>
+    <div class="edit-foot"><button class="btn-secondary" type="button" onclick="modal.close()">取消</button><button class="btn-primary" type="button" onclick="saveAlgoForm(${editIdx})">保存题目</button></div>
+  `);
+}
+function saveAlgoForm(editIdx) {
+  const title = (document.getElementById('al-title').value || '').trim();
+  if (!title) { showToast('请填写题目标题'); return; }
+  const obj = {
+    id: editIdx >= 0 ? algoList[editIdx].id : Date.now(),
+    title,
+    diff: document.getElementById('al-diff').value || 'medium',
+    tag: (document.getElementById('al-tag').value || '').trim() || '通用',
+    status: editIdx >= 0 ? (algoList[editIdx].status || 'todo') : 'todo',
+    idea: document.getElementById('al-idea').value || '',
+    code: document.getElementById('al-code').value || '',
+    note: document.getElementById('al-note').value || ''
+  };
+  if (editIdx >= 0) algoList[editIdx] = obj;
+  else { editIdx = algoList.length; algoList.push(obj); }
+  saveAlgo(); modal.close(); go('algo', -1, editIdx); showToast('算法题已保存');
+}
+function deleteAlgo(i) {
+  if (algoList.length <= 1) { showToast('至少保留 1 道示例题'); return; }
+  algoList.splice(i, 1); saveAlgo(); go('algo', -1, Math.max(0, i - 1)); showToast('已删除题目');
+}
+function importAlgoMd(input) {
+  const file = input.files?.[0]; if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    const raw = String(reader.result || '');
+    const blocks = raw.split(/^## /m).slice(1);
+    const parsed = [];
+    for (const blk of blocks) {
+      const nl = blk.indexOf('\n');
+      const header = (nl >= 0 ? blk.slice(0, nl) : blk).trim();
+      const body = nl >= 0 ? blk.slice(nl + 1) : '';
+      const diff = header.includes('困难') ? 'hard' : header.includes('中等') ? 'medium' : 'easy';
+      const tags = [...header.matchAll(/\[([^\]]+)\]/g)].map(m => m[1]).filter(t => !['简单', '中等', '困难'].includes(t));
+      const cleanTitle = header.replace(/^\d+[.、]\s*/, '').replace(/\[[^\]]+\]/g, '').trim();
+      if (!cleanTitle) continue;
+      const getSec = name => {
+        const m = body.match(new RegExp('###\\s*' + name + '[\\s\\S]*?\\n([\\s\\S]*?)(?=\\n###\\s|$)'));
+        return m ? m[1].trim() : '';
+      };
+      const codeSec = getSec('代码').replace(/^```\w*\n?/, '').replace(/\n?```$/, '').trim();
+      parsed.push({ id: Date.now() + parsed.length, title: cleanTitle, diff, tag: tags[0] || '算法', status: 'todo', idea: getSec('思路') || body.trim(), code: codeSec, note: getSec('笔记') });
+    }
+    if (!parsed.length) { showToast('未识别到 "## 标题" 格式的算法题'); input.value = ''; return; }
+    if (!confirm('识别到 ' + parsed.length + ' 道算法题，将替换当前列表。确认导入？')) { input.value = ''; return; }
+    algoList = parsed; saveAlgo(); go('algo', -1, 0); showToast('已导入 ' + parsed.length + ' 道算法题');
+    input.value = '';
+  };
+  reader.readAsText(file);
+}
+function exportAlgoMd() {
+  const md = '# 我的算法刷题集\n\n' + algoList.map((x, i) =>
+    `## ${i + 1}. ${x.title} [${diffLabel(x.diff)}] [${x.tag || '算法'}]\n\n### 思路\n${x.idea || ''}\n\n### 代码\n\`\`\`cpp\n${x.code || ''}\n\`\`\`\n\n### 笔记\n${x.note || ''}\n`
+  ).join('\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([md], { type: 'text/markdown;charset=utf-8' }));
+  a.download = 'EmbedHub-算法刷题集-' + new Date().toISOString().slice(0, 10) + '.md';
+  a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 3000);
+  showToast('已导出 Markdown 刷题集');
+}
+
+/* Focus Mode & Mobile Mini-Program Tab Sync */
+function toggleFocusMode() {
+  const on = document.body.classList.toggle('focus-mode');
+  const btn = document.getElementById('focus-btn');
+  if (btn) btn.setAttribute('aria-pressed', String(on));
+  showToast(on ? '已进入专注模式（按 F 退出）' : '已退出专注模式');
+}
+function syncMobileTabbar() {
+  const bar = document.getElementById('mp-tabbar');
+  if (!bar) return;
+  const active = (page === 'bank' || page === 'cards' || page === 'recall') ? 'bank'
+    : (page === 'interview' || page === 'reviews') ? 'reviews'
+    : page === 'algo' ? 'algo'
+    : page === 'visual' ? 'visual'
+    : 'home';
+  bar.querySelectorAll('a[data-tab]').forEach(a => {
+    if (a.dataset.tab === active) a.setAttribute('aria-current', 'page');
+    else a.removeAttribute('aria-current');
+  });
+}
+
+/* Optional Self-Hosted Cloud Sync (inactive on file:// and *.github.io) */
+const syncHostSupported = /^https?:$/.test(location.protocol) && !/\.github\.io$/i.test(location.hostname);
+function collectSyncSnapshot() {
+  const data = {};
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    if (!k || !k.startsWith(NS) || k === SYNC_AUTO_KEY) continue;
+    data[k] = localStorage.getItem(k);
+  }
+  return data;
+}
+function applySyncSnapshot(data) {
+  let changed = 0;
+  for (const [k, v] of Object.entries(data || {})) {
+    if (k.startsWith(NS) && k !== SYNC_AUTO_KEY && typeof v === 'string' && localStorage.getItem(k) !== v) {
+      localStorage.setItem(k, v); changed++;
+    }
+  }
+  return changed;
+}
+async function cloudPush() {
+  const st = document.getElementById('sync-status');
+  try {
+    const data = collectSyncSnapshot();
+    const res = await fetch('/api/sync', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ device: navigator.platform || 'web', data }) });
+    const out = await res.json();
+    if (!res.ok || !out.ok) throw new Error(out.error || ('HTTP ' + res.status));
+    if (st) st.textContent = '已上传 ' + out.keyCount + ' 项进度 · ' + new Date().toLocaleTimeString();
+    showToast('已同步到云端');
+  } catch (e) {
+    if (st) st.textContent = '上传失败：' + (e.message || '未配置 /api/sync');
+    showToast('云端上传失败');
+  }
+}
+async function cloudPull() {
+  const st = document.getElementById('sync-status');
+  try {
+    const res = await fetch('/api/sync');
+    const out = await res.json();
+    if (!res.ok || !out.ok) throw new Error(out.error || ('HTTP ' + res.status));
+    const n = applySyncSnapshot(out.data);
+    if (n > 0) { if (st) st.textContent = '已拉取 ' + n + ' 项更新，即将刷新…'; setTimeout(() => location.reload(), 600); }
+    else { if (st) st.textContent = '当前已是最新云端进度'; showToast('已是最新云端进度'); }
+  } catch (e) {
+    if (st) st.textContent = '拉取失败：' + (e.message || '未配置 /api/sync');
+    showToast('云端拉取失败');
+  }
+}
+function toggleAutoSync(on) {
+  try { localStorage.setItem(SYNC_AUTO_KEY, on ? '1' : '0'); } catch {}
+  showToast(on ? '已开启自部署云端自动同步' : '已关闭自动同步');
 }
 
 let localResumeURL = '', localResumeName = '';
@@ -5359,6 +5893,7 @@ function openBackupModal() {
       <div class="backup-stat"><b>${learned.size}/${questions.length}</b><small>八股已掌握</small></div>
       <div class="backup-stat"><b>${markedQ.size}</b><small>待复习题目</small></div>
       <div class="backup-stat"><b>${vivaCards.length + reviewsList.length}</b><small>闪卡与复盘</small></div>
+      <div class="backup-stat"><b>${algoList.filter(x=>x.status==='done').length}/${algoList.length}</b><small>算法已 AC</small></div>
     </div>
     <p style="font-size:13.5px;color:var(--secondary);margin-bottom:14px">备份包括学习时长、笔记和题库，可能含私人信息，请勿公开。恢复时按日合并时长，其他进度以备份为准。</p>
     <div class="backup-actions" id="backup-actions">
@@ -5366,6 +5901,11 @@ function openBackupModal() {
       <label class="btn-secondary" style="cursor:pointer">${ic('backup')}从 JSON 恢复<input type="file" accept="application/json,.json" hidden onchange="importBackup(this)"></label>
       <button type="button" class="danger-btn" onclick="askResetConfirm()">重置刷题进度</button>
     </div>
+    ${syncHostSupported ? `<div class="sync-box">
+      <div class="sync-box-head"><span>云端同步（自部署 Cloudflare Pages + KV）</span><label style="display:inline-flex;align-items:center;gap:5px;font-weight:400;font-size:12px;margin:0"><input type="checkbox"${localStorage.getItem(SYNC_AUTO_KEY) === '1' ? ' checked' : ''} onchange="toggleAutoSync(this.checked)">自动</label></div>
+      <p class="sync-status" id="sync-status">检测到自部署环境，可将本地学习进度手动或自动同步至 /api/sync。</p>
+      <div class="sync-actions"><button type="button" class="btn-secondary" onclick="cloudPush()">上传到云端</button><button type="button" class="btn-secondary" onclick="cloudPull()">从云端拉取</button></div>
+    </div>` : ''}
     <div id="reset-confirm-box" hidden style="margin-top:12px;padding:12px;border-radius:10px;background:var(--danger-soft);border:1px solid color-mix(in srgb,var(--danger) 30%,transparent)">
       <p style="font-size:13px;margin-bottom:10px">确认清空全部 ${questions.length} 题的掌握、待复习、间隔复习和本轮自测记录吗？自编笔记和闪卡不会被删除。</p>
       <div style="display:flex;gap:8px"><button type="button" class="danger-btn" onclick="confirmResetStudy()">确认清空</button><button type="button" class="btn-secondary" onclick="document.getElementById('reset-confirm-box').hidden=true">取消</button></div>
@@ -5376,7 +5916,7 @@ function askResetConfirm() { const b = document.getElementById('reset-confirm-bo
 function confirmResetStudy() { clearPractice(); modal.close(); render(); showToast('已重置八股刷题进度'); }
 function exportBackup() {
   const payload = { version: 4,
-    learning:{total:study.snapshot(),days:study.days(),completed:[...courseDone],quiz:ndQuiz,recent:ndRecent}, exportedAt: new Date().toISOString(), profile: userProfile, selfSpeech: selfSpeechText, bankMarkdown: bankSource, study: { unit, done: [...learned], stars: [...markedQ] }, vault: { projects, fav }, cards: vivaCards, reviews: reviewsList, daily: { date: dailyState.date, ids: [...dailyState.ids] }, srs: srsData, cardRatings, highlights: userHighlights };
+    learning:{total:study.snapshot(),days:study.days(),completed:[...courseDone],quiz:ndQuiz,recent:ndRecent}, exportedAt: new Date().toISOString(), profile: userProfile, selfSpeech: selfSpeechText, bankMarkdown: bankSource, study: { unit, done: [...learned], stars: [...markedQ] }, vault: { projects, fav }, cards: vivaCards, reviews: reviewsList, algo: algoList, daily: { date: dailyState.date, ids: [...dailyState.ids] }, srs: srsData, cardRatings, highlights: userHighlights };
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }));
   a.download = '嵌入式学习手册-学习备份-' + new Date().toISOString().slice(0, 10) + '.json'; a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 3000); showToast('已导出全量学习备份 JSON');
@@ -5407,6 +5947,7 @@ function importBackup(input) {
       if (p.vault && Array.isArray(p.vault.projects)) { projects = p.vault.projects; fav = Array.isArray(p.vault.fav) ? p.vault.fav : []; saveVault(); }
       if (Array.isArray(p.cards)) { vivaCards = p.cards; saveCards(); }
       if (Array.isArray(p.reviews)) { reviewsList = p.reviews; saveReviews(); }
+      if (Array.isArray(p.algo) && p.algo.length) { algoList = p.algo; saveAlgo(); }
       if (p.daily && p.daily.date === todayKey() && Array.isArray(p.daily.ids)) { dailyState = { date: p.daily.date, ids: new Set(p.daily.ids.map(Number)) }; saveDaily(); }
       if (p.srs && typeof p.srs === 'object') { srsData = p.srs; saveSrs(); }
       if (p.cardRatings && typeof p.cardRatings === 'object') { cardRatings = p.cardRatings; try { localStorage.setItem(RATING_KEY, JSON.stringify(cardRatings)); } catch {} }
@@ -5554,12 +6095,14 @@ function render() {
   else if (page === 'group' || page === 'fav') renderCollection();
   else if (page === 'note') renderNotePage();
   else if (page === 'cards') renderViva();
+  else if (page === 'algo') renderAlgo();
   else if (page === 'reviews' || page === 'interview') renderReviews();
   else if (page === 'resume') renderResume();
   else if (page === 'bank') renderStudyBank();
   view.dataset.area = page;
   view.classList.toggle('ndBank',page==='bank');
   updateShellTitle();
+  syncMobileTabbar();
   view.dataset.cloze = clozeMode ? 'true' : 'false';
   document.title = (view.querySelector('h1')?.textContent || '嵌入式学习手册') + ' · EmbedHub';
   requestAnimationFrame(updateReadProgress);
@@ -5623,6 +6166,7 @@ document.addEventListener('keydown', event => {
 
   if (!event.metaKey && !event.ctrlKey && !event.altKey && !event.isComposing) {
     if (event.key === '?') { event.preventDefault(); openShortcutsModal(); return; }
+    if (event.key.toLowerCase() === 'f') { event.preventDefault(); toggleFocusMode(); return; }
     if (isStudyBank()) {
       const rows = [...document.querySelectorAll('#qa .q')];
       if (rows.length) {
@@ -5886,6 +6430,16 @@ const updates = (() => {
 
 ndInit();
 updates.start();
+
+if (syncHostSupported && localStorage.getItem(SYNC_AUTO_KEY) === '1') {
+  window.addEventListener('beforeunload', () => {
+    try {
+      const data = collectSyncSnapshot();
+      navigator.sendBeacon('/api/sync', new Blob([JSON.stringify({ device: navigator.platform || 'web', data })], { type: 'application/json' }));
+    } catch {}
+  });
+}
+
 if (!followPath(location.hash)) go('home');
 
 </script>

@@ -1,0 +1,7 @@
+# Keep real Cloudflare KV IDs and secrets out of git
+wrangler.toml
+.dev.vars
+.wrangler/
+.DS_Store
+__pycache__/
+*.pyc
